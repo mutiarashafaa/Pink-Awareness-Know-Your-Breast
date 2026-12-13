@@ -46,7 +46,13 @@ th{background:#fff0f5;color:#a9476a}
 <div class="stats" id="total">0</div>
 <button onclick="loadVisits()">Perbarui Data</button>
 </div>
-
+<div class="card">
+  <h2>Statistik Kunjungan Harian</h2>
+  <p>Jumlah kunjungan berdasarkan tanggal.</p>
+  <div style="width:100%; overflow-x:auto;">
+    <canvas id="visitChart" width="700" height="300"></canvas>
+  </div>
+</div>
 <div class="card">
 <h2>Riwayat Pengunjung</h2>
 <div class="table-wrap">
@@ -111,7 +117,7 @@ async function loadVisits(){
     document.getElementById("login").classList.add("hidden");
     document.getElementById("dashboard").classList.remove("hidden");
     document.getElementById("total").textContent = data.visits.length;
-
+drawVisitChart(data.visits);
     const tbody = document.getElementById("visitData");
     tbody.innerHTML = "";
 
@@ -143,6 +149,53 @@ async function loadVisits(){
   }catch(error){
     message.textContent = "Tidak dapat terhubung ke server.";
   }
+}
+function drawVisitChart(visits) {
+  const canvas = document.getElementById("visitChart");
+  const ctx = canvas.getContext("2d");
+
+  const daily = {};
+
+  visits.forEach(visit => {
+    const date = String(visit.visited_at || "").slice(0, 10);
+    if (date) {
+      daily[date] = (daily[date] || 0) + 1;
+    }
+  });
+
+  const dates = Object.keys(daily).sort();
+
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  if (dates.length === 0) {
+    ctx.font = "16px Arial";
+    ctx.fillStyle = "#806d75";
+    ctx.fillText("Belum ada data kunjungan.", 20, 40);
+    return;
+  }
+
+  const max = Math.max(...dates.map(date => daily[date]));
+  const barWidth = 35;
+  const gap = 20;
+  const chartHeight = 220;
+
+  dates.forEach((date, i) => {
+    const x = 45 + i * (barWidth + gap);
+    const height = (daily[date] / max) * chartHeight;
+    const y = 240 - height;
+
+    ctx.fillStyle = "#d96f91";
+    ctx.fillRect(x, y, barWidth, height);
+
+    ctx.fillStyle = "#49343d";
+    ctx.font = "12px Arial";
+    ctx.fillText(daily[date], x + 12, y - 8);
+    ctx.save();
+    ctx.translate(x + 15, 260);
+    ctx.rotate(-0.5);
+    ctx.fillText(date, 0, 0);
+    ctx.restore();
+  });
 }
 </script>
 </body>

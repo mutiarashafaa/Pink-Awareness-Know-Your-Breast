@@ -174,151 +174,122 @@ footer {
 }
 
 
+
 /* SIMULASI SADARI */
 .simulator {
   max-width: 850px;
   margin: 25px auto 0;
+  padding: 24px;
   background: white;
   border: 1px solid #f0dce4;
   border-radius: 22px;
-  padding: 25px;
   box-shadow: 0 5px 25px #d96f9120;
 }
 
-.sadari-animation {
-  width: 100%;
-}
-
-.sadari-tabs {
+#tabs {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
   gap: 10px;
-  margin-bottom: 22px;
+  margin-bottom: 20px;
 }
 
-.sadari-tab {
-  padding: 11px 17px;
+.tab {
   border: 1px solid #e8b8ca;
-  border-radius: 12px;
   background: #fff5f8;
   color: var(--dark);
+  padding: 12px 17px;
+  border-radius: 12px;
   font-size: 13px;
   font-weight: bold;
   cursor: pointer;
   transition: .25s;
 }
 
-.sadari-tab.active {
+.tab[aria-selected="true"] {
   background: var(--dark);
   color: white;
   border-color: var(--dark);
 }
 
-.sadari-stage {
-  width: 100%;
-  max-width: 480px;
-  margin: auto;
-  padding: 12px;
-  background: linear-gradient(145deg,#fff0f5,#fce2eb);
-  border-radius: 20px;
-  overflow: hidden;
-}
-
-.sadari-stage svg {
-  width: 100%;
-  height: auto;
+#sv {
   display: block;
-}
-
-.sadari-progress {
-  height: 7px;
-  background: #f3dce5;
-  border-radius: 20px;
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 18px;
   overflow: hidden;
-  margin: 22px 0;
-}
-
-.sadari-progress-fill {
-  height: 100%;
-  width: 25%;
-  background: var(--pink);
-  transition: width .4s ease;
 }
 
 .sadari-controls {
   display: flex;
   justify-content: center;
-  align-items: center;
   flex-wrap: wrap;
   gap: 12px;
+  margin-top: 20px;
 }
 
-.sadari-control {
+.sadari-controls button {
+  padding: 12px 20px;
   border: 1px solid var(--pink);
+  border-radius: 11px;
   background: white;
   color: var(--dark);
-  border-radius: 11px;
-  padding: 12px 20px;
   font-size: 14px;
   font-weight: bold;
   cursor: pointer;
-  transition: .2s;
 }
 
-.sadari-control.main {
+.sadari-controls #bg {
   background: var(--dark);
   color: white;
   border-color: var(--dark);
 }
 
-.sadari-control:hover:not(:disabled) {
-  transform: translateY(-3px);
-  box-shadow: 0 5px 12px #d96f9125;
+.sadari-controls button:hover {
+  transform: translateY(-2px);
 }
 
-.sadari-control:disabled {
-  opacity: .4;
-  cursor: not-allowed;
+#pg {
+  transition: width .1s linear;
 }
 
-.sadari-hand {
-  transform-box: fill-box;
-  transform-origin: center;
+#cnt, #ttl, #dsc, #lst {
+  display: none !important;
 }
 
-.sadari-touch {
-  animation: sadariPulse 1.5s ease-in-out infinite;
-  transform-box: fill-box;
-  transform-origin: center;
+.dr {
+  stroke: #fff;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  animation: fall 1s linear infinite;
 }
 
-.sadari-water {
-  animation: sadariWater 1.8s linear infinite;
+@keyframes fall {
+  from { transform: translateY(0); opacity: 0; }
+  15% { opacity: .9; }
+  to { transform: translateY(330px); opacity: 0; }
 }
 
-@keyframes sadariPulse {
-  0%,100% { opacity: .35; transform: scale(.8); }
-  50% { opacity: 1; transform: scale(1.2); }
-}
+@media(max-width:600px) {
+  .simulator {
+    padding: 14px;
+  }
 
-@keyframes sadariWater {
-  from { transform: translateY(-12px); opacity: .2; }
-  to { transform: translateY(35px); opacity: 1; }
-}
+  #tabs {
+    flex-direction: column;
+  }
 
-@media(max-width:720px) {
-  .simulator { padding: 16px; }
-  .sadari-tab { flex: 1 1 100%; }
-  .sadari-control { flex: 1; }
-}
+  .tab {
+    width: 100%;
+  }
 
-@media(prefers-reduced-motion:reduce) {
-  .sadari-touch,
-  .sadari-water {
-    animation: none;
+  .sadari-controls button {
+    flex: 1;
   }
 }
+
 
 /* CHECKLIST */
 .checklist-container {
@@ -654,195 +625,143 @@ summary:focus-visible {
 </section>
 
 
+
 <!-- SIMULASI SADARI -->
 <section id="simulasi">
   <span class="kicker">03 / Belajar Interaktif</span>
   <h2>Simulasi Langkah-Langkah SADARI</h2>
-  <p class="lead">Pilih salah satu cara pemeriksaan untuk melihat animasi SADARI.</p>
+  <p class="lead">
+    Pelajari gerakan pemeriksaan payudara sendiri melalui animasi berikut.
+  </p>
 
   <div class="simulator">
-    <div class="sadari-animation">
 
-      <div class="sadari-tabs">
-        <button class="sadari-tab active" data-scene="mandi" type="button">
-          SADARI Saat Mandi
-        </button>
-        <button class="sadari-tab" data-scene="cermin" type="button">
-          SADARI Saat Bercermin
-        </button>
-        <button class="sadari-tab" data-scene="baring" type="button">
-          SADARI Saat Berbaring
-        </button>
-      </div>
+    <div id="tabs"></div>
 
-      <div class="sadari-stage">
-        <svg id="sadari-svg" viewBox="0 0 400 430"
-             xmlns="http://www.w3.org/2000/svg"
-             role="img" aria-label="Ilustrasi animasi pemeriksaan payudara sendiri">
+    <svg id="sv" viewBox="0 0 400 440"
+         xmlns="http://www.w3.org/2000/svg"
+         role="img"
+         aria-label="Animasi pemeriksaan payudara sendiri">
 
-          <defs>
-            <linearGradient id="sadari-shirt" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#e99ab5"/>
-              <stop offset="100%" stop-color="#c75d83"/>
-            </linearGradient>
-            <linearGradient id="sadari-skin" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#f6d2bd"/>
-              <stop offset="100%" stop-color="#e9b59e"/>
-            </linearGradient>
-          </defs>
+      <defs>
+        <pattern id="tile" width="50" height="50"
+                 patternUnits="userSpaceOnUse">
+          <path d="M50 0H0V50" fill="none"
+                stroke="#fff" stroke-opacity=".55" stroke-width="2"/>
+        </pattern>
+      </defs>
 
-          <!-- Latar mandi -->
-          <g id="sadari-bg-mandi">
-            <rect x="12" y="12" width="376" height="406" rx="22" fill="#e6f5f7"/>
-            <path d="M35 35 H365 M35 75 H365 M35 115 H365"
-                  stroke="#c2e3e8" stroke-width="2"/>
-            <path d="M80 25 L80 55 M160 25 L160 55 M240 25 L240 55 M320 25 L320 55"
-                  stroke="#b4dce2" stroke-width="3" stroke-linecap="round"/>
-            <g fill="#79c6d2" class="sadari-water">
-              <path d="M85 95 Q77 108 85 114 Q93 108 85 95"/>
-              <path d="M315 125 Q307 138 315 144 Q323 138 315 125"/>
-              <path d="M115 175 Q107 188 115 194 Q123 188 115 175"/>
-              <path d="M285 195 Q277 208 285 214 Q293 208 285 195"/>
-            </g>
-            <path d="M48 370 H352" stroke="#b5dce1" stroke-width="4"/>
+      <g id="bgS">
+        <rect width="400" height="440" fill="#CFE9F1"/>
+        <rect width="400" height="440" fill="url(#tile)"/>
+        <path d="M296 44q50-38 96 0z" fill="#8A93A3"/>
+        <rect x="338" y="8" width="12" height="20" fill="#8A93A3"/>
+        <g id="drops"></g>
+      </g>
+
+      <g id="bgM" style="display:none">
+        <rect width="400" height="440" fill="#DDE3EC"/>
+        <path d="M0 330L190 0H300L60 440H0Z"
+              fill="#fff" opacity=".28"/>
+        <rect x="8" y="8" width="384" height="424"
+              rx="22" fill="none"
+              stroke="#A3ACBB" stroke-width="12"/>
+      </g>
+
+      <g id="bgB" style="display:none">
+        <rect width="400" height="440" fill="#EBDCE4"/>
+        <rect x="96" y="6" width="208" height="92"
+              rx="42" fill="#fff"/>
+        <rect id="towel" x="48" y="118" width="88" height="56"
+              rx="12" fill="#FFF8F0"
+              stroke="#D9C5CF" stroke-width="3"/>
+      </g>
+
+      <g id="body-scale" transform="translate(32 36) scale(.84)">
+        <path d="M156 70Q150 18 200 20Q250 18 244 70L266 176Q242 196 200 190Q158 196 134 176Z"
+              fill="#3A2230"/>
+        <rect x="188" y="100" width="24" height="44" fill="#D79C7C"/>
+
+        <path d="M104 148Q200 124 296 148Q292 262 262 312Q300 352 304 392Q200 412 96 392Q100 352 138 312Q108 262 104 148Z"
+              fill="#EBB99A" stroke="#D79C7C" stroke-width="3"/>
+
+        <g fill="#EBB99A" stroke="#D79C7C" stroke-width="3">
+          <circle cx="148" cy="240" r="46"/>
+          <circle cx="252" cy="240" r="46"/>
+        </g>
+
+        <g fill="#E3A58C">
+          <circle cx="148" cy="240" r="11"/>
+          <circle cx="252" cy="240" r="11"/>
+        </g>
+
+        <g fill="#C27565">
+          <circle cx="148" cy="240" r="4"/>
+          <circle cx="252" cy="240" r="4"/>
+        </g>
+
+        <g id="foam" fill="#fff" opacity=".92"></g>
+
+        <g id="ov" fill="none" stroke="#B8284F" stroke-width="4">
+          <circle id="r1" cx="148" cy="240" r="58"/>
+          <circle id="r2" cx="252" cy="240" r="58"/>
+          <rect id="scan" x="96" y="140" width="208"
+                height="8" rx="4" fill="#B8284F" stroke="none"/>
+        </g>
+
+        <path id="trail" fill="none" stroke="#B8284F"
+              stroke-width="3" stroke-linecap="round"
+              stroke-linejoin="round" opacity=".55"/>
+
+        <g id="arms" fill="none"
+           stroke-linecap="round" stroke-linejoin="round"></g>
+
+        <circle cx="200" cy="74" r="40"
+                fill="#EBB99A" stroke="#D79C7C" stroke-width="3"/>
+
+        <g fill="#3A2230">
+          <circle cx="188" cy="78" r="2.6"/>
+          <circle cx="212" cy="78" r="2.6"/>
+        </g>
+
+        <path d="M190 92Q200 99 210 92"
+              fill="none" stroke="#B8284F"
+              stroke-width="2.5" stroke-linecap="round"/>
+
+        <path d="M158 76Q154 26 200 28Q246 26 242 76Q226 52 200 52Q174 52 158 76Z"
+              fill="#3A2230"/>
+
+        <g id="hand">
+          <rect x="-27" y="-13" width="54" height="26"
+                rx="13" fill="#F3C9AE"
+                stroke="#D79C7C" stroke-width="3"/>
+          <g fill="#B8284F">
+            <circle cx="-14" cy="0" r="6.5"/>
+            <circle cx="0" cy="0" r="6.5"/>
+            <circle cx="14" cy="0" r="6.5"/>
           </g>
+        </g>
+      </g>
+    </svg>
 
-          <!-- Latar cermin -->
-          <g id="sadari-bg-cermin" style="display:none">
-            <rect x="12" y="12" width="376" height="406" rx="22" fill="#f8eaf0"/>
-            <rect x="70" y="28" width="260" height="360" rx="25"
-                  fill="#fff" stroke="#d99ab1" stroke-width="9"/>
-            <rect x="82" y="40" width="236" height="336" rx="18"
-                  fill="#fcecf2"/>
-            <path d="M30 388 H370" stroke="#e3b9ca" stroke-width="5"/>
-            <circle cx="200" cy="70" r="12" fill="#f3c6d7"/>
-          </g>
+    <p id="cnt"></p>
+    <h2 id="ttl"></h2>
+    <p id="dsc"></p>
+    <ol id="lst"></ol>
 
-          <!-- Latar berbaring -->
-          <g id="sadari-bg-baring" style="display:none">
-            <rect x="12" y="12" width="376" height="406" rx="22" fill="#eee8f6"/>
-            <rect x="35" y="245" width="330" height="125" rx="22" fill="#d7c8e8"/>
-            <rect x="55" y="220" width="115" height="62" rx="20" fill="#fff"/>
-            <path d="M35 370 H365" stroke="#bba9d3" stroke-width="5"/>
-            <path d="M45 285 H355" stroke="#c5b3dc" stroke-width="2"/>
-          </g>
-
-          <!-- Ilustrasi tubuh -->
-          <g id="sadari-body">
-
-            <!-- Leher -->
-            <path d="M174 85 L174 125 Q200 148 226 125 L226 85"
-                  fill="url(#sadari-skin)" stroke="#d69e89" stroke-width="2"/>
-
-            <!-- Kepala -->
-            <ellipse cx="200" cy="68" rx="36" ry="43"
-                     fill="url(#sadari-skin)" stroke="#d69e89" stroke-width="2"/>
-
-            <!-- Rambut -->
-            <path d="M164 67 Q158 17 200 18 Q242 17 236 67
-                     Q226 42 214 40 Q188 53 164 67"
-                  fill="#59434b"/>
-
-            <!-- Tubuh dengan pakaian -->
-            <path d="M174 119
-                     Q145 120 124 148
-                     L102 230
-                     Q100 250 121 255
-                     L132 245
-                     L143 190
-                     L143 365
-                     Q200 390 257 365
-                     L257 190
-                     L268 245
-                     Q289 255 298 230
-                     L276 148
-                     Q255 120 226 119
-                     L200 143 Z"
-                  fill="url(#sadari-shirt)"
-                  stroke="#a9476a" stroke-width="3"/>
-
-            <!-- Garis pakaian -->
-            <path d="M143 190 Q200 215 257 190"
-                  fill="none" stroke="#f8c4d6" stroke-width="3"/>
-
-            <!-- Lengan kiri -->
-            <path d="M125 150 Q105 190 110 238"
-                  fill="none" stroke="#e9b59e" stroke-width="17"
-                  stroke-linecap="round"/>
-
-            <!-- Lengan kanan -->
-            <path d="M275 150 Q295 190 290 238"
-                  fill="none" stroke="#e9b59e" stroke-width="17"
-                  stroke-linecap="round"/>
-
-            <!-- Area pemeriksaan ilustratif pada pakaian -->
-            <circle cx="174" cy="215" r="25"
-                    fill="#f6c4d5" opacity=".85"/>
-            <circle cx="226" cy="215" r="25"
-                    fill="#f6c4d5" opacity=".85"/>
-
-            <circle cx="174" cy="215" r="7" fill="#d96f91" opacity=".7"/>
-            <circle cx="226" cy="215" r="7" fill="#d96f91" opacity=".7"/>
-
-            <!-- Penanda area pemeriksaan -->
-            <circle id="sadari-target" class="sadari-touch"
-                    cx="174" cy="215" r="31"
-                    fill="none" stroke="#a9476a"
-                    stroke-width="3" stroke-dasharray="5 5"/>
-
-          </g>
-
-          <!-- Jalur gerakan tangan -->
-          <path id="sadari-motion-path"
-                d="M140 205 C150 175 190 175 205 205 C190 240 150 240 140 205"
-                fill="none" stroke="none"/>
-
-          <!-- Tangan dan tiga jari -->
-          <g id="sadari-hand" class="sadari-hand">
-            <circle cx="0" cy="0" r="16" fill="#e9b59e"
-                    stroke="#bd806d" stroke-width="2"/>
-            <circle cx="-8" cy="-12" r="5" fill="#f5d5c4"/>
-            <circle cx="0" cy="-16" r="5" fill="#f5d5c4"/>
-            <circle cx="8" cy="-12" r="5" fill="#f5d5c4"/>
-            <circle cx="0" cy="0" r="5" fill="#d96f91"/>
-            <animateMotion id="sadari-hand-motion"
-                           dur="4s"
-                           repeatCount="indefinite"
-                           rotate="auto">
-              <mpath href="#sadari-motion-path"/>
-            </animateMotion>
-          </g>
-
-          <!-- Penanda gerakan melingkar -->
-          <circle cx="174" cy="215" r="38"
-                  fill="none" stroke="#fff"
-                  stroke-width="2" stroke-dasharray="4 7"
-                  opacity=".8"/>
-
-        </svg>
-      </div>
-
-      <div class="sadari-progress">
-        <div class="sadari-progress-fill" id="sadari-progress-fill"></div>
-      </div>
-
-      <div class="sadari-controls">
-        <button class="sadari-control" id="sadari-prev" type="button">
-          ← Sebelumnya
-        </button>
-
-        <button class="sadari-control main" id="sadari-play" type="button">
-          Jeda
-        </button>
-
-        <button class="sadari-control" id="sadari-next" type="button">
-          Berikutnya →
-        </button>
-      </div>
-
+    <div style="height:5px;background:#eee;max-width:400px;margin:20px auto 0;border-radius:10px;overflow:hidden">
+      <i id="pg" style="display:block;height:100%;width:0;background:#B8284F"></i>
     </div>
+
+    <div class="sadari-controls">
+      <button id="bp" type="button">← Sebelumnya</button>
+      <button id="bg" type="button">Jeda</button>
+      <button id="bn" type="button">Berikutnya →</button>
+    </div>
+
   </div>
 </section>
+
 <!-- LANGKAH PEMERIKSAAN -->
 <section>
 <span class="kicker">04 / Langkah Pemeriksaan</span>
@@ -1163,157 +1082,221 @@ Awareness today, Healthier tomorrow
 </footer>
 
 
+
 <!-- JAVASCRIPT ANIMASI SADARI -->
 <script>
-(() => {
-  const tabs = document.querySelectorAll(".sadari-tab");
-  const prev = document.getElementById("sadari-prev");
-  const next = document.getElementById("sadari-next");
-  const play = document.getElementById("sadari-play");
-  const progress = document.getElementById("sadari-progress-fill");
-  const handMotion = document.getElementById("sadari-hand-motion");
-  const motionPath = document.getElementById("sadari-motion-path");
-  const target = document.getElementById("sadari-target");
+const $=s=>document.querySelector(s),NS="http://www.w3.org/2000/svg",DUR=6000,
+reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,
+BC={R:[148,240],L:[252,240]},AX={R:[116,192],L:[284,192]},SH={R:[112,152],L:[288,152]},
+mir=p=>[400-p[0],p[1]],
+P={down:[[112,152],[90,252],[102,348]],up:[[112,152],[56,92],[170,52]],hips:[[112,152],[60,242],[120,322]]},
+pose=(k,s)=>s=="R"?P[k]:P[k].map(mir),
+SC=[
+{n:"SADARI Saat Mandi",bg:"S",st:[
+{t:"Raba seluruh payudara",d:"Raba seluruh area payudara dengan tiga jari.",m:"strips",s:"R",s2:"L"},
+{t:"Gerakan melingkar",d:"Gunakan gerakan melingkar dari bagian luar menuju puting.",m:"spiral",s:"R",s2:"L"},
+{t:"Rasakan benjolan atau tekstur",d:"Perhatikan benjolan atau perubahan tekstur.",m:"feel",s:"R",s2:"L"},
+{t:"Periksa ketiak",d:"Periksa juga area ketiak.",m:"armpit",s:"R",s2:"L"}]},
+{n:"SADARI Saat Bercermin",bg:"M",st:[
+{t:"Amati dengan tangan di samping",d:"Amati kedua payudara dengan tangan di samping tubuh.",p:"down",m:"observe"},
+{t:"Angkat satu tangan, raba payudara",d:"Angkat salah satu tangan ke atas pada sisi payudara yang akan diperiksa, sementara tangan lainnya meraba seluruh bagian payudara.",m:"strips",s:"R",s2:"L"},
+{t:"Gerakan melingkar",d:"Gunakan gerakan melingkar dari bagian luar menuju puting untuk menilai tanda-tanda penting. Lakukan secara bergantian pada kedua payudara.",m:"spiral",s:"R",s2:"L"},
+{t:"Telusuri area sekitar payudara",d:"Periksa area puting dengan gerakan memutar, lalu telusuri bagian atas payudara di dekat tulang selangka, area tulang dada, hingga sisi yang dekat dengan ketiak.",m:"armpit",s:"R",s2:"L"},
+{t:"Tekan puting dengan lembut",d:"Terakhir, tekan puting dengan lembut untuk memastikan tidak ada cairan abnormal yang keluar.",m:"nipple",s:"R",s2:"L"}]},
+{n:"SADARI Saat Berbaring",bg:"B",st:[
+{t:"Posisi berbaring",d:"Berbaring dengan nyaman dan letakkan bantal kecil di bawah bahu.",p:"down",m:"none",s:"R"},
+{t:"Tangan di belakang kepala",d:"Letakkan tangan di belakang kepala pada sisi yang diperiksa.",m:"none",s:"R"},
+{t:"Raba dengan tangan berlawanan",d:"Gunakan tangan yang berlawanan untuk meraba payudara dengan gerakan melingkar dari bagian luar menuju puting.",m:"spiral",s:"R"},
+{t:"Ulangi di sisi lain",d:"Ulangi pemeriksaan pada sisi lainnya.",m:"spiral",s:"L"}]}];
 
-  const backgrounds = {
-    mandi: document.getElementById("sadari-bg-mandi"),
-    cermin: document.getElementById("sadari-bg-cermin"),
-    baring: document.getElementById("sadari-bg-baring")
-  };
+const EX=["spiral","strips","armpit","combo","feel","nipple"];
+let ls,sc=0,si=0,el=0,playing=!reduce,hp=[200,300],trail=[],last=performance.now();
+const cur={R:P.down.map(p=>p.slice()),L:P.down.map(mir)},A={},arms=$("#arms");
 
-  const scenes = {
-    mandi: [
-      "M140 205 C150 175 190 175 205 205 C190 240 150 240 140 205",
-      "M145 195 C160 165 205 180 195 215 C185 250 140 235 145 195",
-      "M150 205 C160 180 185 180 195 205 C185 230 160 230 150 205",
-      "M235 190 C250 170 270 190 260 220 C250 245 225 230 235 190"
-    ],
-    cermin: [
-      "M140 205 C150 175 190 175 205 205 C190 240 150 240 140 205",
-      "M145 195 C160 165 205 180 195 215 C185 250 140 235 145 195",
-      "M235 205 C250 175 270 180 265 215 C260 245 225 240 235 205",
-      "M235 195 C245 175 265 185 260 215 C250 240 225 225 235 195"
-    ],
-    baring: [
-      "M140 205 C150 175 190 175 205 205 C190 240 150 240 140 205",
-      "M145 195 C160 165 205 180 195 215 C185 250 140 235 145 195",
-      "M235 205 C250 175 270 180 265 215 C260 245 225 240 235 205",
-      "M235 195 C245 175 265 185 260 215 C250 240 225 225 235 195"
-    ]
-  };
+for(const x of["R","L"]){
+ const g=document.createElementNS(NS,"g");
+ g.innerHTML='<polyline stroke="#D79C7C" stroke-width="32"/><polyline stroke="#EBB99A" stroke-width="26"/>';
+ arms.appendChild(g);
+ A[x]=g.querySelectorAll("polyline");
+}
 
-  let currentScene = "mandi";
-  let currentStep = 0;
-  let playing = true;
-  let timer = null;
-  const totalSteps = 4;
+for(let i=0;i<9;i++){
+ const l=document.createElementNS(NS,"line");
+ l.setAttribute("class","dr");
+ l.setAttribute("x1",312+i*9);
+ l.setAttribute("x2",310+i*9);
+ l.setAttribute("y1",50);
+ l.setAttribute("y2",68);
+ l.style.animationDelay=(-i*.37%1)+"s";
+ $("#drops").appendChild(l);
+}
 
-  function updateAnimation() {
-    const path = scenes[currentScene][currentStep];
+[[130,206,8],[166,264,7],[240,212,9],[272,262,7],[150,304,6],[212,334,9],[118,270,5],[286,300,6]].forEach(([x,y,r])=>{
+ const c=document.createElementNS(NS,"circle");
+ c.setAttribute("cx",x);
+ c.setAttribute("cy",y);
+ c.setAttribute("r",r);
+ $("#foam").appendChild(c);
+});
 
-    motionPath.setAttribute("d", path);
+function armsOf(s,o){
+ const a=o=="R"?"L":"R";
+ return o&&!s.p?{[o]:"up",[a]:s.m=="none"?"down":"exam"}:{R:s.p,L:s.p};
+}
 
-    handMotion.beginElement();
+function path(m,s,t){
+ const c=BC[s];
+ if(m=="combo")return t<.5?path("armpit",s,t*2):path("nipple",s,t*2-1);
+ if(m=="spiral"){
+  const a=t*Math.PI*6,r=46*(1-t)+5;
+  return[c[0]+r*Math.cos(a),c[1]+r*Math.sin(a)];
+ }
+ if(m=="strips"){
+  const p=t*4,i=Math.min(3,Math.floor(p)),f=p-i;
+  return[c[0]-42+i*28,c[1]+(i%2?50-100*f:-50+100*f)];
+ }
+ if(m=="armpit"){
+  const a=AX[s];
+  return[a[0]+9*Math.sin(t*19),a[1]+8*Math.cos(t*19)];
+ }
+ if(m=="feel"){
+  const i=Math.min(3,Math.floor(t*4)),f=t*4-i,q=[[-26,-22],[26,-22],[26,22],[-26,22]][i];
+  return[c[0]+q[0],c[1]+q[1],1-.16*Math.sin(f*Math.PI)];
+ }
+ return[c[0],c[1],1-.16*(.5+.5*Math.sin(t*25))];
+}
 
-    progress.style.width =
-      ((currentStep + 1) / totalSteps * 100) + "%";
+const lp=(a,b,k)=>a+(b-a)*k;
 
-    target.setAttribute(
-      "cx",
-      currentStep < 2 ? "174" : "226"
-    );
+function upd(t){
+ const s=SC[sc].st[si],sd=s.s2&&t>=.5?s.s2:s.s,tt=s.s2?(t<.5?t*2:t*2-1):t,ar=armsOf(s,sd),ex=EX.includes(s.m);
+ let show=false,k=1;
 
-    prev.disabled = currentStep === 0;
-    next.textContent =
-      currentStep === totalSteps - 1
-        ? "Ulangi ↻"
-        : "Berikutnya →";
+ if(sd!=ls){
+  ls=sd;
+  trail=[];
+  $("#trail").setAttribute("d","");
+ }
+
+ for(const x of["R","L"]){
+  let tg;
+  if(ar[x]=="exam"&&ex){
+   const q=path(s.m,sd,tt);
+   k=q[2]||1;
+   hp=[lp(hp[0],q[0],.3),lp(hp[1],q[1],.3)];
+   show=true;
+   const sh=SH[x];
+   tg=[sh,[(sh[0]+hp[0])/2+(x=="L"?28:-28),(sh[1]+hp[1])/2+52],hp];
+  } else {
+   tg=pose(ar[x]=="exam"?"down":ar[x],x);
   }
 
-  function stopTimer() {
-    if (timer) {
-      clearInterval(timer);
-      timer = null;
-    }
+  cur[x]=cur[x].map((p,i)=>[lp(p[0],tg[i][0],.22),lp(p[1],tg[i][1],.22)]);
+  const pts=cur[x].map(p=>p.join(",")).join(" ");
+  A[x][0].setAttribute("points",pts);
+  A[x][1].setAttribute("points",pts);
+
+  if(ar[x]=="exam"&&ex){
+   const w=cur[x][2];
+   $("#hand").setAttribute("transform","translate("+w[0]+" "+w[1]+") scale("+k+")");
+   if(playing&&(s.m=="spiral"||s.m=="strips")){
+    trail.push(w[0].toFixed(1)+","+w[1].toFixed(1));
+    $("#trail").setAttribute("d","M"+trail.join("L"));
+   }
   }
+ }
 
-  function startTimer() {
-    stopTimer();
+ $("#hand").style.display=show?"":"none";
+ const ob=s.m=="observe";
+ $("#r1").style.display=$("#r2").style.display=ob?"":"none";
 
-    if (!playing) return;
+ if(ob){
+  $("#r1").setAttribute("opacity",.3+.6*Math.abs(Math.sin(t*9)));
+  $("#r2").setAttribute("opacity",.3+.6*Math.abs(Math.sin(t*9)));
+ }
 
-    timer = setInterval(() => {
-      if (currentStep < totalSteps - 1) {
-        currentStep++;
-      } else {
-        currentStep = 0;
-      }
+ const sn=$("#scan");
+ sn.style.display=s.m=="scan"?"":"none";
+ sn.setAttribute("y",140+t*250);
+ $("#pg").style.width=(t*100)+"%";
+}
 
-      updateAnimation();
-    }, 6000);
-  }
+function go(i){
+ si=(i+SC[sc].st.length)%SC[sc].st.length;
+ el=reduce?DUR*.5:0;
+ trail=[];
+ $("#trail").setAttribute("d","");
+ const s=SC[sc].st[si],n=SC[sc].st.length;
+ $("#cnt").textContent="Langkah "+(si+1)+" dari "+n;
+ $("#ttl").textContent=s.t;
+ $("#dsc").textContent=s.d;
+ document.querySelectorAll("#lst button").forEach((b,j)=>j==si?b.setAttribute("aria-current","step"):b.removeAttribute("aria-current"));
+ $("#towel").setAttribute("x",s.s=="L"?264:48);
+}
 
-  function setScene(scene) {
-    currentScene = scene;
-    currentStep = 0;
+function scene(i){
+ sc=i;
+ for(const k of["S","M","B"])
+  $("#bg"+k).style.display=SC[i].bg==k?"":"none";
 
-    Object.keys(backgrounds).forEach(key => {
-      backgrounds[key].style.display =
-        key === scene ? "block" : "none";
-    });
+ $("#foam").style.display=SC[i].bg=="S"?"":"none";
+ $("#towel").style.display=SC[i].bg=="B"?"":"none";
 
-    tabs.forEach(tab => {
-      tab.classList.toggle(
-        "active",
-        tab.dataset.scene === scene
-      );
-    });
+ document.querySelectorAll(".tab").forEach((b,j)=>b.setAttribute("aria-selected",j==i));
 
-    updateAnimation();
-    startTimer();
-  }
+ $("#lst").innerHTML="";
+ SC[i].st.forEach((s,j)=>{
+  const li=document.createElement("li"),b=document.createElement("button");
+  b.textContent=s.t;
+  b.onclick=()=>go(j);
+  li.appendChild(b);
+  $("#lst").appendChild(li);
+ });
+ go(0);
+}
 
-  tabs.forEach(tab => {
-    tab.addEventListener("click", () => {
-      setScene(tab.dataset.scene);
-    });
-  });
+SC.forEach((c,i)=>{
+ const b=document.createElement("button");
+ b.className="tab";
+ b.setAttribute("role","tab");
+ b.textContent=c.n;
+ b.onclick=()=>scene(i);
+ $("#tabs").appendChild(b);
+});
 
-  prev.addEventListener("click", () => {
-    if (currentStep > 0) {
-      currentStep--;
-      updateAnimation();
-      startTimer();
-    }
-  });
+function sync(){
+ $("#bg").textContent=playing?"Jeda":"Putar";
+}
 
-  next.addEventListener("click", () => {
-    if (currentStep < totalSteps - 1) {
-      currentStep++;
-    } else {
-      currentStep = 0;
-    }
+$("#bg").onclick=()=>{
+ playing=!playing;
+ sync();
+};
 
-    updateAnimation();
-    startTimer();
-  });
+$("#bp").onclick=()=>go(si-1);
+$("#bn").onclick=()=>go(si+1);
 
-  play.addEventListener("click", () => {
-    playing = !playing;
+addEventListener("keydown",e=>{
+ if(e.key=="ArrowRight")go(si+1);
+ if(e.key=="ArrowLeft")go(si-1);
+});
 
-    play.textContent = playing ? "Jeda" : "Putar";
+function frame(now){
+ const dt=Math.min(now-last,100);
+ last=now;
+ if(playing){
+  el+=dt;
+  if(el>=DUR)go(si+1);
+ }
+ upd(el/DUR);
+ requestAnimationFrame(frame);
+}
 
-    if (playing) {
-      handMotion.beginElement();
-      startTimer();
-    } else {
-      stopTimer();
-    }
-  });
-
-  setScene("mandi");
-})();
+sync();
+scene(0);
+requestAnimationFrame(frame);
 </script>
+
 
 <!-- JAVASCRIPT CHECKLIST -->
 <script>

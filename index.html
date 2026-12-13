@@ -140,28 +140,6 @@ footer{padding:28px 7%;background:#f8e6ed;color:var(--muted);font-size:14px}
 <div class="ribbon">🎀</div>
 </div>
 
-<!-- KUIS INTERAKTIF -->
-<section id="quiz" class="quiz-section">
-<div class="quiz-container">
-<span class="kicker">Uji Pengetahuanmu</span>
-<h2>Seberapa Kenal Kamu dengan Kesehatan Payudara?</h2>
-<p>Yuk, jawab pertanyaan berikut untuk menguji pengetahuanmu!</p>
-
-<div id="quiz-content">
-<h3 id="question">Pertanyaan akan muncul di sini</h3>
-<div id="answers"></div>
-<p id="feedback"></p>
-<button id="next-question" type="button" disabled>Selanjutnya</button>
-</div>
-
-<div id="quiz-result" hidden>
-<h3>Kuis Selesai! 💗</h3>
-<p id="score"></p>
-<button id="restart-quiz" type="button">Ulangi Kuis</button>
-</div>
-</div>
-</section>
-
 <section id="kenali">
 <span class="kicker">01 / Kenali Tubuhmu</span>
 <h2>Kesehatan Payudara</h2>
@@ -288,6 +266,28 @@ allowfullscreen>
 </div>
 </section>
 
+<!-- KUIS INTERAKTIF DI AKHIR MATERI -->
+<section id="quiz" class="quiz-section">
+<div class="quiz-container">
+<span class="kicker">Uji Pengetahuanmu</span>
+<h2>Seberapa Kenal Kamu dengan Kesehatan Payudara?</h2>
+<p>Yuk, jawab pertanyaan berikut untuk menguji pengetahuanmu!</p>
+
+<div id="quiz-content">
+<h3 id="question">Pertanyaan akan muncul di sini</h3>
+<div id="answers"></div>
+<p id="feedback"></p>
+<button id="next-question" type="button" disabled>Selanjutnya</button>
+</div>
+
+<div id="quiz-result" hidden>
+<h3>Kuis Selesai! 💗</h3>
+<p id="score"></p>
+<button id="restart-quiz" type="button">Ulangi Kuis</button>
+</div>
+</div>
+</section>
+
 <section class="alt">
 <span class="kicker">Referensi</span>
 <h2>Sumber Informasi</h2>
@@ -311,53 +311,33 @@ Awareness today, Healthier tomorrow
 const quizQuestions = [
 {
 question:"Apakah semua benjolan pada payudara berarti kanker?",
-answers:[
-"Ya, semua benjolan adalah kanker",
-"Tidak, benjolan bisa disebabkan kondisi lain",
-"Benjolan tidak perlu diperiksa"
-],
+answers:["Ya, semua benjolan adalah kanker","Tidak, benjolan bisa disebabkan kondisi lain","Benjolan tidak perlu diperiksa"],
 correct:1,
 explanation:"Benar! Tidak semua benjolan merupakan kanker, tetapi benjolan baru tetap perlu diperiksa oleh tenaga kesehatan."
 },
 {
 question:"Apa kepanjangan dari SADARI?",
-answers:[
-"Pemeriksaan Payudara Sendiri",
-"Pengobatan Payudara Mandiri",
-"Perawatan Payudara Setiap Hari"
-],
+answers:["Pemeriksaan Payudara Sendiri","Pengobatan Payudara Mandiri","Perawatan Payudara Setiap Hari"],
 correct:0,
 explanation:"SADARI adalah Pemeriksaan Payudara Sendiri untuk mengenali perubahan pada payudara."
 },
 {
 question:"Manakah perubahan payudara yang perlu diperhatikan?",
-answers:[
-"Benjolan baru pada payudara",
-"Perubahan bentuk atau kulit payudara",
-"Semua jawaban benar"
-],
+answers:["Benjolan baru pada payudara","Perubahan bentuk atau kulit payudara","Semua jawaban benar"],
 correct:2,
-explanation:"Benar! Benjolan baru, perubahan bentuk, kulit, atau puting perlu diperhatikan dan diperiksakan."
+explanation:"Benjolan baru, perubahan bentuk, kulit, atau puting perlu diperhatikan dan diperiksakan."
 },
 {
 question:"Apakah SADARI dapat menggantikan pemeriksaan medis?",
-answers:[
-"Ya, sepenuhnya menggantikan",
-"Tidak, SADARI bukan pengganti pemeriksaan medis",
-"Ya, jika dilakukan setiap hari"
-],
+answers:["Ya, sepenuhnya menggantikan","Tidak, SADARI bukan pengganti pemeriksaan medis","Ya, jika dilakukan setiap hari"],
 correct:1,
 explanation:"SADARI membantu mengenali perubahan, tetapi tidak menggantikan pemeriksaan oleh tenaga kesehatan atau skrining yang dianjurkan."
 },
 {
 question:"Apa yang sebaiknya dilakukan jika menemukan perubahan yang mencurigakan pada payudara?",
-answers:[
-"Mengabaikannya",
-"Menunggu sampai terasa sakit",
-"Memeriksakan diri ke tenaga kesehatan"
-],
+answers:["Mengabaikannya","Menunggu sampai terasa sakit","Memeriksakan diri ke tenaga kesehatan"],
 correct:2,
-explanation:"Benar! Segera konsultasikan perubahan yang mencurigakan kepada tenaga kesehatan agar dapat dievaluasi."
+explanation:"Segera konsultasikan perubahan yang mencurigakan kepada tenaga kesehatan agar dapat dievaluasi."
 }
 ];
 
@@ -368,10 +348,7 @@ let answered=false;
 function showQuestion(){
 answered=false;
 const q=quizQuestions[currentQuestion];
-
-document.getElementById("question").textContent=
-(currentQuestion+1)+". "+q.question;
-
+document.getElementById("question").textContent=(currentQuestion+1)+". "+q.question;
 document.getElementById("feedback").textContent="";
 document.getElementById("next-question").disabled=true;
 
@@ -389,14 +366,12 @@ answers.appendChild(button);
 
 function selectAnswer(selected){
 if(answered)return;
-
 answered=true;
 const q=quizQuestions[currentQuestion];
 const buttons=document.querySelectorAll("#answers button");
 
 buttons.forEach((button,index)=>{
 button.disabled=true;
-
 if(index===q.correct){
 button.classList.add("correct");
 }else if(index===selected){
@@ -404,21 +379,15 @@ button.classList.add("wrong");
 }
 });
 
-if(selected===q.correct){
-score++;
 document.getElementById("feedback").textContent=
-"Benar! 💗 "+q.explanation;
-}else{
-document.getElementById("feedback").textContent=
-"Belum tepat. "+q.explanation;
-}
+(selected===q.correct?"Benar! 💗 ":"Belum tepat. ")+q.explanation;
 
+if(selected===q.correct)score++;
 document.getElementById("next-question").disabled=false;
 }
 
 document.getElementById("next-question").addEventListener("click",()=>{
 currentQuestion++;
-
 if(currentQuestion<quizQuestions.length){
 showQuestion();
 }else{
@@ -451,9 +420,7 @@ showQuestion();
 <script>
 fetch("https://pink-awareness-visitor-log-api.mutiarashafa.workers.dev/",{
 method:"POST",
-headers:{
-"Content-Type":"application/json"
-},
+headers:{"Content-Type":"application/json"},
 body:JSON.stringify({
 page:window.location.pathname,
 hostname:window.location.hostname

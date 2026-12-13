@@ -64,11 +64,14 @@ th{background:#fff0f5;color:#a9476a}
 <th>Perangkat</th>
 <th>Sistem Operasi</th>
 <th>Browser</th>
+<th>OS Version</th>
+<th>Browser Version</th>
+<th>Hostname</th>
 <th>Halaman</th>
 </tr>
 </thead>
 <tbody id="visitData">
-<tr><td colspan="6">Belum ada data.</td></tr>
+<tr><td colspan="9">Belum ada data.</td></tr>
 </tbody>
 </table>
 </div>
@@ -122,19 +125,22 @@ drawVisitChart(data.visits);
     tbody.innerHTML = "";
 
     if(data.visits.length === 0){
-      tbody.innerHTML = '<tr><td colspan="6">Belum ada kunjungan.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="9">Belum ada kunjungan.</td></tr>';
       return;
     }
 
     data.visits.forEach(visit=>{
       const row = document.createElement("tr");
       const values = [
-        visit.visited_at,
-        visit.country,
-        visit.device_type,
-        visit.operating_system,
-        visit.browser,
-        visit.page_path
+       visit.visited_at,
+visit.country,
+visit.device_type,
+visit.operating_system,
+visit.browser,
+visit.os_version,
+visit.browser_version,
+visit.hostname,
+visit.page_path
       ];
 
       values.forEach(value=>{

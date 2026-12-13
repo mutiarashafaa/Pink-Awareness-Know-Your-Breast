@@ -54,19 +54,27 @@ footer{padding:28px 7%;background:#f8e6ed;color:var(--muted);font-size:14px}
 </section>
 <section class="alt"><span class="kicker">Referensi</span><h2>Sumber Informasi</h2><ol><li>Dianita, E. M., Fuadiati, L. L., & Alizain, A. A. (2025). <i>Peningkatan pengetahuan terhadap deteksi dini kanker payudara pada remaja.</i> Tahta Media Group.</li><li>Kementerian Kesehatan RI. (2025). <i>Deteksi dini kanker payudara: Semakin cepat semakin besar peluang sembuh.</i> <a href="https://keslan.kemkes.go.id/view_artikel/4168/deteksi-dini-kanker-payudara-breast-cancer-semakin-cepat-semakin-besar-peluang-sembuh">Baca artikel</a>.</li><li>Kementerian Kesehatan RI. (2022). <i>SADARI untuk deteksi dini kanker payudara.</i> <a href="https://keslan.kemkes.go.id/view_artikel/669/sadari-untuk-deteksi-dini-kanker-payudara">Baca artikel</a>.</li></ol><p class="lead">Informasi ini tidak menggantikan konsultasi, pemeriksaan, atau diagnosis oleh tenaga kesehatan.</p></section>
 </main><footer><b>PINK AWARENESS: KNOW YOUR BREAST</b><br>Awareness today, Healthier tomorrow</footer>
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f449e788fede4672bfa5702c7d03645e"}'></script><!-- End Cloudflare Web Analytics --><script>
+
+<!-- Cloudflare Web Analytics -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f449e788fede4672bfa5702c7d03645e"}'></script>
+<!-- End Cloudflare Web Analytics -->
+
+<script>
 fetch("https://pink-awareness-visitor-log-api.mutiarashafa.workers.dev/", {
   method: "POST",
   headers: {
     "Content-Type": "application/json"
   },
   body: JSON.stringify({
-    page: window.location.pathname
+    page: window.location.pathname,
+    hostname: window.location.hostname
   })
 })
 .then(response => response.json())
 .then(data => console.log("Visitor logged:", data))
 .catch(error => console.error("Visitor log error:", error));
-</script></body></html>
+</script>
+</body>
+</html>
 
 

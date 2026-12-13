@@ -40,21 +40,27 @@ header {
   letter-spacing: 2px;
   text-decoration: none;
 }
-nav {
-  display: flex;
-  gap: 14px;
-  flex-wrap: wrap;
-}
+nav { display: flex; gap: 14px; flex-wrap: wrap; }
 nav a {
   font-size: 13px;
   color: var(--muted);
   text-decoration: none;
   transition: color .25s, transform .25s;
+  position: relative;
 }
-nav a:hover {
-  color: var(--dark);
-  transform: translateY(-2px);
+nav a:hover { color: var(--dark); transform: translateY(-2px); }
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  background: var(--pink);
+  transition: width .25s;
 }
+nav a:hover::after { width: 100%; }
+
 .hero {
   padding: 75px 7%;
   background: linear-gradient(130deg,#fff0f5,#f9dce6);
@@ -127,18 +133,12 @@ h2 {
 }
 .card h3 { margin-top: 0; }
 .card p,.panel p,.panel li { color: var(--muted); }
-.panel {
-  transition: transform .3s ease, box-shadow .3s ease;
-}
+.panel { transition: transform .3s ease, box-shadow .3s ease; }
 .panel:hover {
   transform: translateY(-4px);
   box-shadow: 0 10px 22px #d96f911c;
 }
-.two {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 18px;
-}
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .note {
   background: #fff0f5;
   border-left: 4px solid var(--pink);
@@ -184,9 +184,7 @@ footer {
   box-shadow: 0 5px 25px #d96f9120;
   transition: box-shadow .3s;
 }
-.simulator:hover {
-  box-shadow: 0 10px 30px #d96f9130;
-}
+.simulator:hover { box-shadow: 0 10px 30px #d96f9130; }
 .progress-track {
   height: 8px;
   background: #f4dce5;
@@ -208,47 +206,120 @@ footer {
 .step-illustration {
   background: #fff0f5;
   border-radius: 15px;
-  padding: 25px;
-  text-align: center;
-  font-size: 65px;
+  padding: 15px;
   margin: 18px 0;
-  transition: transform .3s ease;
+  overflow: hidden;
 }
-.step-illustration:hover {
-  transform: scale(1.05);
+.step-illustration.animate .scene-active {
+  animation: sceneAppear .55s ease both;
 }
-.sim-buttons {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 25px;
+#sadari-visual {
+  display: block;
+  width: 100%;
+  max-height: 340px;
+  margin: auto;
 }
-.primary-btn,.secondary-btn {
-  padding: 12px 22px;
-  border-radius: 10px;
-  cursor: pointer;
-  font-size: 14px;
-  transition: transform .2s, box-shadow .2s;
+#sadari-visual .scene { display: none; }
+#sadari-visual[data-step="0"] .scene-technique,
+#sadari-visual[data-step="1"] .scene-mirror,
+#sadari-visual[data-step="2"] .scene-shower,
+#sadari-visual[data-step="3"] .scene-lying {
+  display: block;
 }
-.primary-btn {
-  background: var(--dark);
-  color: white;
-  border: none;
+.svg-skin { fill: #f2c6b5; stroke: #a66f69; stroke-width: 3; }
+.svg-outline { fill: none; stroke: #80515b; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.svg-detail { fill: none; stroke: #b96f83; stroke-width: 3; stroke-linecap: round; }
+.svg-breast { fill: #efb5a8; stroke: #a66f69; stroke-width: 2.5; }
+.svg-areola { fill: #c9827e; stroke: #965d62; stroke-width: 1.5; }
+.svg-hand { fill: #f2c6b5; stroke: #a66f69; stroke-width: 2.5; stroke-linejoin: round; }
+.svg-label {
+  font: bold 15px Arial, sans-serif;
+  fill: #8e405f;
 }
-.secondary-btn {
-  background: white;
-  color: var(--dark);
-  border: 1px solid var(--pink);
+.svg-small {
+  font: 13px Arial, sans-serif;
+  fill: #806d75;
 }
-.primary-btn:hover:not(:disabled),
-.secondary-btn:hover:not(:disabled) {
-  transform: translateY(-3px);
-  box-shadow: 0 5px 12px #d96f9125;
+.svg-guide {
+  fill: none;
+  stroke: #d96f91;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 8 8;
 }
-.primary-btn:disabled,.secondary-btn:disabled {
-  opacity: .4;
-  cursor: not-allowed;
+.svg-arrow { fill: #d96f91; }
+.scene-technique .moving-fingers {
+  transform-origin: 390px 170px;
+  animation: fingerMove 2.5s ease-in-out infinite;
 }
+.scene-technique .circle-guide {
+  stroke-dasharray: 10 8;
+  animation: guideMove 5s linear infinite;
+}
+.scene-mirror .arms-up {
+  animation: armsUp 3s ease-in-out infinite alternate;
+  transform-origin: 320px 105px;
+}
+.scene-mirror .arms-down { animation: armsDown 3s ease-in-out infinite alternate; }
+.scene-shower .moving-hand {
+  animation: showerMove 2.4s ease-in-out infinite;
+  transform-origin: 390px 190px;
+}
+.scene-shower .water-drop {
+  animation: waterDrop 1.6s ease-in infinite;
+}
+.scene-lying .moving-hand-lying {
+  animation: lyingMove 2.5s ease-in-out infinite;
+  transform-origin: 390px 190px;
+}
+.scene-lying .bed-pillow { animation: pillowPulse 2.5s ease-in-out infinite; }
+
+@keyframes sceneAppear {
+  from { opacity: .25; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fingerMove {
+  0%,100% { transform: translate(0,0); }
+  50% { transform: translate(-10px,7px); }
+}
+@keyframes guideMove { to { stroke-dashoffset: -72; } }
+@keyframes armsUp {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-8deg); }
+}
+@keyframes armsDown {
+  from { opacity: 1; }
+  to { opacity: .2; }
+}
+@keyframes showerMove {
+  0%,100% { transform: translate(0,0); }
+  50% { transform: translate(-9px,9px); }
+}
+@keyframes waterDrop {
+  0% { opacity: 0; transform: translateY(-8px); }
+  40% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(15px); }
+}
+@keyframes lyingMove {
+  0%,100% { transform: translate(0,0); }
+  50% { transform: translate(-8px,6px); }
+}
+@keyframes pillowPulse {
+  50% { opacity: .65; }
+}
+@keyframes floatRibbon {
+  0%,100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-15px) rotate(5deg); }
+}
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-35px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.hero > div:first-child { animation: slideInLeft .9s ease both; }
 
 /* CHECKLIST */
 .checklist-container {
@@ -268,10 +339,7 @@ footer {
   cursor: pointer;
   transition: background .25s, border-color .25s, transform .25s;
 }
-.check-item:hover {
-  border-color: var(--pink);
-  transform: translateX(3px);
-}
+.check-item:hover { border-color: var(--pink); transform: translateX(3px); }
 .check-item label {
   display: flex;
   align-items: flex-start;
@@ -292,10 +360,7 @@ footer {
   color: var(--muted);
   font-size: 14px;
 }
-.check-item.selected {
-  background: #fff5f8;
-  border-color: var(--pink);
-}
+.check-item.selected { background: #fff5f8; border-color: var(--pink); }
 .check-item.selected .check-detail { display: block; }
 .check-summary {
   background: #fff0f5;
@@ -305,10 +370,7 @@ footer {
 }
 
 /* FAQ */
-.faq-container {
-  max-width: 800px;
-  margin: 25px auto 0;
-}
+.faq-container { max-width: 800px; margin: 25px auto 0; }
 .faq-item {
   background: white;
   border: 1px solid #f0dce4;
@@ -335,16 +397,9 @@ footer {
   justify-content: space-between;
   gap: 15px;
 }
-.faq-answer {
-  display: none;
-  padding: 0 18px 18px;
-  color: var(--muted);
-}
+.faq-answer { display: none; padding: 0 18px 18px; color: var(--muted); }
 .faq-item.open .faq-answer { display: block; }
-.faq-icon {
-  color: var(--dark);
-  transition: transform .25s;
-}
+.faq-icon { color: var(--dark); transition: transform .25s; }
 
 /* KUIS */
 .quiz-container {
@@ -357,11 +412,7 @@ footer {
 }
 .quiz-container h2 { color: var(--dark); }
 .quiz-container h3 { color: var(--ink); line-height: 1.5; }
-#answers {
-  display: grid;
-  gap: 12px;
-  margin: 25px 0;
-}
+#answers { display: grid; gap: 12px; margin: 25px 0; }
 #answers button {
   padding: 14px;
   text-align: left;
@@ -377,14 +428,8 @@ footer {
   transform: translateX(4px);
 }
 #answers button:disabled { cursor: default; }
-#answers button.correct {
-  background: #e2f5e8;
-  border-color: #69ad7b;
-}
-#answers button.wrong {
-  background: #ffe3e3;
-  border-color: #d87979;
-}
+#answers button.correct { background: #e2f5e8; border-color: #69ad7b; }
+#answers button.wrong { background: #ffe3e3; border-color: #d87979; }
 #feedback { font-weight: bold; line-height: 1.6; }
 #next-question,#restart-quiz {
   padding: 13px 24px;
@@ -395,86 +440,21 @@ footer {
   cursor: pointer;
   transition: transform .2s, box-shadow .2s;
 }
-#next-question:hover:not(:disabled),
-#restart-quiz:hover {
+#next-question:hover:not(:disabled),#restart-quiz:hover {
   transform: translateY(-3px);
   box-shadow: 0 5px 14px #d96f9130;
 }
-#next-question:disabled {
-  opacity: .5;
-  cursor: not-allowed;
-}
+#next-question:disabled { opacity: .5; cursor: not-allowed; }
 #quiz-result { text-align: center; padding: 20px; }
 
-/* ANIMASI TAMBAHAN */
-@keyframes floatRibbon {
-  0%,100% {
-    transform: translateY(0) rotate(-5deg);
-  }
-  50% {
-    transform: translateY(-15px) rotate(5deg);
-  }
-}
-
-@keyframes slideInLeft {
-  from {
-    opacity: 0;
-    transform: translateX(-35px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-.hero > div:first-child {
-  animation: slideInLeft .9s ease both;
-}
-
-/* Efek muncul saat scroll */
+/* EFEK SCROLL */
 .reveal {
   opacity: 0;
   transform: translateY(28px);
   transition: opacity .7s ease, transform .7s ease;
 }
-.reveal.show {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Animasi perubahan langkah SADARI */
-.step-illustration.animate {
-  animation: fadeIn .4s ease;
-}
-
-/* Navigasi aktif dan transisi */
-nav a {
-  position: relative;
-}
-nav a::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -4px;
-  width: 0;
-  height: 2px;
-  background: var(--pink);
-  transition: width .25s;
-}
-nav a:hover::after {
-  width: 100%;
-}
-
-/* Fokus keyboard */
-button:focus-visible,
-a:focus-visible,
-input:focus-visible,
-summary:focus-visible {
+.reveal.show { opacity: 1; transform: translateY(0); }
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible {
   outline: 3px solid #d96f9180;
   outline-offset: 3px;
 }
@@ -484,21 +464,14 @@ summary:focus-visible {
   .hero,.two { grid-template-columns: 1fr; }
   .cards { grid-template-columns: 1fr; }
   .ribbon { font-size: 90px; }
-  header {
-    align-items: flex-start;
-    gap: 12px;
-    flex-direction: column;
-  }
+  header { align-items: flex-start; gap: 12px; flex-direction: column; }
   nav { gap: 10px; }
   nav a { font-size: 12px; }
   .simulator,.quiz-container,.checklist-container { padding: 20px; }
   .sim-buttons { flex-wrap: wrap; }
 }
-
 @media(prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  *,*::before,*::after {
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
@@ -595,15 +568,106 @@ summary:focus-visible {
 <div class="progress-fill" id="progress-fill"></div>
 </div>
 
-<div class="step-illustration" id="step-icon">🪞</div>
-<h3 id="step-title">Amati di Depan Cermin</h3>
-<p id="step-description">Berdirilah di depan cermin dengan posisi tubuh tegak dan kedua tangan di samping tubuh.</p>
+<div class="step-illustration" id="step-illustration">
+<svg id="sadari-visual" data-step="0" viewBox="0 0 640 360" role="img" aria-label="Ilustrasi edukasi teknik pemeriksaan payudara sendiri">
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6" class="svg-arrow"/>
+    </marker>
+  </defs>
 
-<div class="note" id="step-note">
-Perhatikan bentuk, ukuran, kulit, dan puting payudara.
+  <!-- LANGKAH 1: TEKNIK MERABA -->
+  <g class="scene scene-technique scene-active">
+    <text x="320" y="27" text-anchor="middle" class="svg-label">Kenali teknik tiga jari</text>
+    <path class="svg-skin" d="M250 75 Q275 52 320 55 Q365 52 390 75 L425 105 Q405 135 405 180 L420 315 Q320 340 220 315 L235 180 Q235 135 215 105 Z"/>
+    <path class="svg-outline" d="M250 75 Q275 52 320 55 Q365 52 390 75"/>
+    <path class="svg-breast" d="M250 155 Q270 125 300 145 Q320 165 310 205 Q295 235 260 220 Q235 205 238 180 Q240 165 250 155Z"/>
+    <path class="svg-breast" d="M390 155 Q370 125 340 145 Q320 165 330 205 Q345 235 380 220 Q405 205 402 180 Q400 165 390 155Z"/>
+    <circle class="svg-areola" cx="276" cy="185" r="9"/>
+    <circle class="svg-areola" cx="364" cy="185" r="9"/>
+    <path class="svg-detail" d="M320 105 L320 285"/>
+    <circle class="svg-guide circle-guide" cx="365" cy="185" r="48"/>
+    <path class="svg-guide" d="M365 130 A55 55 0 0 1 415 185" marker-end="url(#arrowhead)"/>
+    <g class="moving-fingers">
+      <path class="svg-hand" d="M420 150 Q435 145 442 157 L451 181 Q454 189 448 192 Q442 194 438 185 L430 168 L436 196 Q438 205 431 207 Q424 208 421 198 L414 174 L417 202 Q418 211 410 212 Q403 212 402 202 L399 177 L396 199 Q395 207 388 205 Q382 203 384 195 L389 166 Q393 151 405 148Z"/>
+    </g>
+    <text x="320" y="340" text-anchor="middle" class="svg-small">Gunakan bagian datar tiga jari tengah</text>
+  </g>
+
+  <!-- LANGKAH 2: BERCERMIN -->
+  <g class="scene scene-mirror scene-active">
+    <text x="320" y="27" text-anchor="middle" class="svg-label">Amati perubahan di depan cermin</text>
+    <rect x="90" y="48" width="460" height="275" rx="16" fill="#f8dce7" stroke="#c77b96" stroke-width="5"/>
+    <rect x="108" y="66" width="424" height="238" rx="10" fill="#fffafb" stroke="#e8b8ca" stroke-width="2"/>
+    <circle cx="320" cy="105" r="31" class="svg-skin"/>
+    <path class="svg-skin" d="M278 145 Q320 128 362 145 L392 190 L380 300 L260 300 L248 190Z"/>
+    <path class="svg-breast" d="M277 190 Q290 171 311 188 Q322 202 311 220 Q294 233 278 218Z"/>
+    <path class="svg-breast" d="M363 190 Q350 171 329 188 Q318 202 329 220 Q346 233 362 218Z"/>
+    <circle class="svg-areola" cx="296" cy="205" r="5"/>
+    <circle class="svg-areola" cx="344" cy="205" r="5"/>
+    <g class="arms-down">
+      <path class="svg-outline" d="M265 155 L235 205 L240 282"/>
+      <path class="svg-outline" d="M375 155 L405 205 L400 282"/>
+    </g>
+    <g class="arms-up">
+      <path class="svg-outline" d="M265 155 L220 110 L205 65"/>
+      <path class="svg-outline" d="M375 155 L420 110 L435 65"/>
+    </g>
+    <text x="320" y="345" text-anchor="middle" class="svg-small">Amati dengan tangan di samping, lalu angkat kedua tangan</text>
+  </g>
+
+  <!-- LANGKAH 3: SAAT MANDI -->
+  <g class="scene scene-shower scene-active">
+    <text x="320" y="27" text-anchor="middle" class="svg-label">Periksa saat mandi</text>
+    <path d="M175 65 Q320 35 465 65 L450 310 Q320 335 190 310Z" fill="#f8dce7" stroke="#e8b8ca" stroke-width="3"/>
+    <path class="svg-skin" d="M250 85 Q275 60 320 65 Q365 60 390 85 L420 125 Q400 155 405 195 L420 300 Q320 325 220 300 L235 195 Q240 155 220 125Z"/>
+    <path class="svg-breast" d="M250 165 Q270 135 300 155 Q320 175 310 210 Q295 238 260 225 Q235 210 238 185Z"/>
+    <path class="svg-breast" d="M390 165 Q370 135 340 155 Q320 175 330 210 Q345 238 380 225 Q405 210 402 185Z"/>
+    <circle class="svg-areola" cx="276" cy="195" r="8"/>
+    <circle class="svg-areola" cx="364" cy="195" r="8"/>
+    <g class="moving-hand">
+      <path class="svg-hand" d="M420 150 Q435 145 442 157 L451 181 Q454 189 448 192 Q442 194 438 185 L430 168 L436 196 Q438 205 431 207 Q424 208 421 198 L414 174 L417 202 Q418 211 410 212 Q403 212 402 202 L399 177 L396 199 Q395 207 388 205 Q382 203 384 195 L389 166 Q393 151 405 148Z"/>
+    </g>
+    <g class="water-drop">
+      <path d="M170 100 Q155 120 170 130 Q185 120 170 100Z" fill="#8bc9e8"/>
+      <path d="M465 145 Q450 165 465 175 Q480 165 465 145Z" fill="#8bc9e8"/>
+      <path d="M205 210 Q192 225 205 235 Q218 225 205 210Z" fill="#8bc9e8"/>
+      <path d="M445 230 Q432 245 445 255 Q458 245 445 230Z" fill="#8bc9e8"/>
+    </g>
+    <path class="svg-guide" d="M365 140 A55 55 0 1 1 325 205" marker-end="url(#arrowhead)"/>
+    <text x="320" y="345" text-anchor="middle" class="svg-small">Gunakan jari untuk meraba seluruh area secara perlahan</text>
+  </g>
+
+  <!-- LANGKAH 4: BERBARING -->
+  <g class="scene scene-lying scene-active">
+    <text x="320" y="27" text-anchor="middle" class="svg-label">Periksa saat berbaring</text>
+    <path d="M75 270 Q320 245 565 270 L565 320 L75 320Z" fill="#f0cbd9" stroke="#c77b96" stroke-width="3"/>
+    <rect class="bed-pillow" x="110" y="210" width="115" height="55" rx="22" fill="#fffafb" stroke="#d7a5b8" stroke-width="3"/>
+    <g transform="translate(0 5)">
+      <circle cx="170" cy="185" r="29" class="svg-skin"/>
+      <path class="svg-skin" d="M200 170 Q240 145 300 155 L420 205 L400 265 L220 245 Q190 220 200 170Z"/>
+      <path class="svg-breast" d="M300 190 Q330 170 355 190 Q370 210 350 230 Q325 240 305 220Z"/>
+      <path class="svg-breast" d="M365 195 Q390 178 410 198 Q420 215 402 232 Q380 240 365 220Z"/>
+      <circle class="svg-areola" cx="337" cy="210" r="7"/>
+      <circle class="svg-areola" cx="390" cy="211" r="7"/>
+      <path class="svg-outline" d="M210 175 L255 130 L290 125"/>
+      <g class="moving-hand-lying">
+        <path class="svg-hand" d="M405 130 Q420 125 427 137 L436 161 Q439 169 433 172 Q427 174 423 165 L415 148 L421 176 Q423 185 416 187 Q409 188 406 178 L399 154 L402 182 Q403 191 395 192 Q388 192 387 182 L384 157 L381 179 Q380 187 373 185 Q367 183 369 175 L374 146 Q378 131 390 128Z"/>
+      </g>
+    </g>
+    <path class="svg-guide" d="M390 145 A48 48 0 0 1 425 190" marker-end="url(#arrowhead)"/>
+    <text x="320" y="345" text-anchor="middle" class="svg-small">Gunakan tangan yang berlawanan untuk meraba payudara</text>
+  </g>
+</svg>
 </div>
 
-<div class="sim-buttons">
+<h3 id="step-title">Kenali Cara Meraba Payudara</h3>
+<p id="step-description">Kenali bagian jari yang digunakan dan pola gerakan saat melakukan pemeriksaan payudara sendiri.</p>
+<div class="note" id="step-note">
+Gunakan bagian datar tiga jari tengah. Raba dengan tekanan ringan, sedang, dan lebih kuat secara bertahap.
+</div>
+
+<div class="sim-buttons" style="display:flex;justify-content:space-between;gap:12px;margin-top:25px;">
 <button class="secondary-btn" id="prev-step" type="button" disabled>Sebelumnya</button>
 <button class="primary-btn" id="next-step" type="button">Selanjutnya →</button>
 </div>
@@ -691,62 +755,36 @@ Jika menemukan benjolan atau perubahan baru, konsultasikan kepada dokter atau te
 
 <div class="checklist-container">
 <div id="check-items">
-
 <div class="check-item">
-<label>
-<input type="checkbox">
-<span>Benjolan baru pada payudara atau ketiak</span>
-</label>
+<label><input type="checkbox"><span>Benjolan baru pada payudara atau ketiak</span></label>
 <p class="check-detail">Benjolan baru dapat disebabkan oleh berbagai kondisi, tidak selalu kanker. Namun, benjolan yang baru ditemukan perlu diperiksa oleh tenaga kesehatan.</p>
 </div>
-
 <div class="check-item">
-<label>
-<input type="checkbox">
-<span>Perubahan bentuk atau ukuran payudara</span>
-</label>
+<label><input type="checkbox"><span>Perubahan bentuk atau ukuran payudara</span></label>
 <p class="check-detail">Perhatikan perubahan bentuk atau ukuran yang baru terjadi, terutama jika hanya pada satu sisi dan berbeda dari kondisi biasanya.</p>
 </div>
-
 <div class="check-item">
-<label>
-<input type="checkbox">
-<span>Puting baru tertarik ke dalam</span>
-</label>
+<label><input type="checkbox"><span>Puting baru tertarik ke dalam</span></label>
 <p class="check-detail">Puting yang baru tertarik ke dalam atau mengalami perubahan posisi perlu diperhatikan dan dikonsultasikan kepada tenaga kesehatan.</p>
 </div>
-
 <div class="check-item">
-<label>
-<input type="checkbox">
-<span>Cairan tidak biasa dari puting</span>
-</label>
+<label><input type="checkbox"><span>Cairan tidak biasa dari puting</span></label>
 <p class="check-detail">Cairan yang keluar tanpa dipencet, terutama cairan berdarah atau hanya dari satu sisi, perlu dievaluasi oleh tenaga kesehatan.</p>
 </div>
-
 <div class="check-item">
-<label>
-<input type="checkbox">
-<span>Kulit menebal atau seperti kulit jeruk</span>
-</label>
+<label><input type="checkbox"><span>Kulit menebal atau seperti kulit jeruk</span></label>
 <p class="check-detail">Perubahan tekstur kulit, pori yang tampak menonjol, atau kulit yang mengerut merupakan perubahan yang perlu diperiksa.</p>
 </div>
-
 <div class="check-item">
-<label>
-<input type="checkbox">
-<span>Kemerahan, luka, atau perubahan kulit yang tidak membaik</span>
-</label>
+<label><input type="checkbox"><span>Kemerahan, luka, atau perubahan kulit yang tidak membaik</span></label>
 <p class="check-detail">Perubahan kulit yang menetap atau tidak biasa sebaiknya dikonsultasikan agar penyebabnya dapat diketahui.</p>
 </div>
-
 </div>
 
 <div class="check-summary">
 <b id="check-count">0 perubahan dipilih</b>
 <p id="check-message">Pilih perubahan di atas untuk membaca informasi edukasinya.</p>
 </div>
-
 <p style="font-size:13px;color:var(--muted);">Catatan: Checklist ini hanya untuk edukasi dan membantu mengenali perubahan payudara. Checklist ini bukan alat diagnosis dan tidak dapat menentukan apakah seseorang mengalami kanker payudara.</p>
 </div>
 </section>
@@ -810,12 +848,7 @@ Jika menemukan benjolan atau perubahan baru, konsultasikan kepada dokter atau te
 <h3>Video Tutorial SADARI</h3>
 <p class="lead">Yuk, pelajari cara melakukan Pemeriksaan Payudara Sendiri (SADARI) melalui video berikut!</p>
 <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:15px;">
-<iframe
-src="https://www.youtube.com/embed/nAIlxN7vMLM"
-title="Video Tutorial SADARI"
-style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"
-allowfullscreen>
-</iframe>
+<iframe src="https://www.youtube.com/embed/nAIlxN7vMLM" title="Video Tutorial SADARI" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allowfullscreen></iframe>
 </div>
 </div>
 </section>
@@ -825,67 +858,36 @@ allowfullscreen>
 <span class="kicker">10 / Tanya Jawab</span>
 <h2>Pertanyaan yang Sering Ditanyakan</h2>
 <p class="lead">Temukan jawaban dari beberapa pertanyaan umum seputar kesehatan payudara dan SADARI.</p>
-
 <div class="faq-container">
 
 <div class="faq-item">
-<button class="faq-question" type="button">
-Apakah semua benjolan pada payudara berarti kanker?
-<span class="faq-icon">+</span>
-</button>
-<div class="faq-answer">
-Tidak. Benjolan pada payudara dapat disebabkan oleh berbagai kondisi, seperti kista atau fibroadenoma. Namun, benjolan baru tetap perlu diperiksa oleh tenaga kesehatan.
-</div>
+<button class="faq-question" type="button">Apakah semua benjolan pada payudara berarti kanker?<span class="faq-icon">+</span></button>
+<div class="faq-answer">Tidak. Benjolan pada payudara dapat disebabkan oleh berbagai kondisi, seperti kista atau fibroadenoma. Namun, benjolan baru tetap perlu diperiksa oleh tenaga kesehatan.</div>
 </div>
 
 <div class="faq-item">
-<button class="faq-question" type="button">
-Apakah SADARI dapat mendeteksi kanker payudara?
-<span class="faq-icon">+</span>
-</button>
-<div class="faq-answer">
-SADARI membantu seseorang mengenali perubahan pada payudara. Namun, SADARI tidak dapat memastikan adanya kanker dan bukan pengganti pemeriksaan medis atau skrining yang dianjurkan.
-</div>
+<button class="faq-question" type="button">Apakah SADARI dapat mendeteksi kanker payudara?<span class="faq-icon">+</span></button>
+<div class="faq-answer">SADARI membantu seseorang mengenali perubahan pada payudara. Namun, SADARI tidak dapat memastikan adanya kanker dan bukan pengganti pemeriksaan medis atau skrining yang dianjurkan.</div>
 </div>
 
 <div class="faq-item">
-<button class="faq-question" type="button">
-Kapan waktu yang tepat untuk melakukan SADARI?
-<span class="faq-icon">+</span>
-</button>
-<div class="faq-answer">
-SADARI dapat dilakukan setiap bulan. Bagi perempuan yang masih menstruasi, waktu yang nyaman biasanya beberapa hari setelah menstruasi selesai.
-</div>
+<button class="faq-question" type="button">Kapan waktu yang tepat untuk melakukan SADARI?<span class="faq-icon">+</span></button>
+<div class="faq-answer">SADARI dapat dilakukan setiap bulan. Bagi perempuan yang masih menstruasi, waktu yang nyaman biasanya beberapa hari setelah menstruasi selesai.</div>
 </div>
 
 <div class="faq-item">
-<button class="faq-question" type="button">
-Apakah SADARI harus dilakukan setiap hari?
-<span class="faq-icon">+</span>
-</button>
-<div class="faq-answer">
-Tidak. SADARI dapat dilakukan secara rutin setiap bulan. Tujuannya adalah mengenali kondisi normal payudara dan menyadari perubahan baru.
-</div>
+<button class="faq-question" type="button">Apakah SADARI harus dilakukan setiap hari?<span class="faq-icon">+</span></button>
+<div class="faq-answer">Tidak. SADARI dapat dilakukan secara rutin setiap bulan. Tujuannya adalah mengenali kondisi normal payudara dan menyadari perubahan baru.</div>
 </div>
 
 <div class="faq-item">
-<button class="faq-question" type="button">
-Apa yang harus dilakukan jika menemukan perubahan payudara?
-<span class="faq-icon">+</span>
-</button>
-<div class="faq-answer">
-Jangan panik atau langsung menyimpulkan bahwa perubahan tersebut adalah kanker. Konsultasikan kepada dokter atau tenaga kesehatan agar dapat dilakukan pemeriksaan lebih lanjut.
-</div>
+<button class="faq-question" type="button">Apa yang harus dilakukan jika menemukan perubahan payudara?<span class="faq-icon">+</span></button>
+<div class="faq-answer">Jangan panik atau langsung menyimpulkan bahwa perubahan tersebut adalah kanker. Konsultasikan kepada dokter atau tenaga kesehatan agar dapat dilakukan pemeriksaan lebih lanjut.</div>
 </div>
 
 <div class="faq-item">
-<button class="faq-question" type="button">
-Apakah laki-laki juga dapat mengalami kanker payudara?
-<span class="faq-icon">+</span>
-</button>
-<div class="faq-answer">
-Ya. Meskipun lebih jarang, laki-laki juga dapat mengalami kanker payudara. Benjolan atau perubahan pada area payudara laki-laki juga perlu diperiksakan.
-</div>
+<button class="faq-question" type="button">Apakah laki-laki juga dapat mengalami kanker payudara?<span class="faq-icon">+</span></button>
+<div class="faq-answer">Ya. Meskipun lebih jarang, laki-laki juga dapat mengalami kanker payudara. Benjolan atau perubahan pada area payudara laki-laki juga perlu diperiksakan.</div>
 </div>
 
 </div>
@@ -896,7 +898,6 @@ Ya. Meskipun lebih jarang, laki-laki juga dapat mengalami kanker payudara. Benjo
 <span class="kicker">11 / Uji Pengetahuanmu</span>
 <h2>Seberapa Kenal Kamu dengan Kesehatan Payudara?</h2>
 <p class="lead">Setelah mempelajari materi, yuk uji pengetahuanmu melalui kuis berikut!</p>
-
 <div class="quiz-container">
 <div id="quiz-content">
 <h3 id="question">Pertanyaan akan muncul di sini</h3>
@@ -904,7 +905,6 @@ Ya. Meskipun lebih jarang, laki-laki juga dapat mengalami kanker payudara. Benjo
 <p id="feedback"></p>
 <button id="next-question" type="button" disabled>Selanjutnya</button>
 </div>
-
 <div id="quiz-result" hidden>
 <h3>Kuis Selesai! 💗</h3>
 <p id="score"></p>
@@ -936,26 +936,22 @@ Awareness today, Healthier tomorrow
 <script>
 const sadariSteps = [
 {
+title:"Kenali Cara Meraba Payudara",
+description:"Sebelum melakukan pemeriksaan, kenali terlebih dahulu bagian jari dan gerakan yang digunakan untuk meraba payudara.",
+note:"Gunakan bagian datar tiga jari tengah. Raba dengan tekanan ringan, sedang, dan lebih kuat secara bertahap. Lakukan gerakan melingkar atau pola teratur agar seluruh area terperiksa."
+},
+{
 title:"Amati di Depan Cermin",
-icon:"🪞",
 description:"Berdirilah di depan cermin dengan posisi tubuh tegak dan kedua tangan di samping tubuh. Amati kedua payudara.",
 note:"Perhatikan bentuk, ukuran, kulit, dan puting. Angkat kedua tangan, lalu amati kembali apakah terdapat perubahan."
 },
 {
 title:"Periksa Saat Mandi",
-icon:"🚿",
 description:"Saat mandi, gunakan jari-jari tangan untuk meraba seluruh area payudara secara perlahan.",
 note:"Gunakan bagian datar dari tiga jari tengah. Periksa juga area sekitar ketiak dan perhatikan adanya benjolan atau perubahan."
 },
 {
-title:"Raba Seluruh Area Payudara",
-icon:"🩷",
-description:"Gunakan pola pemeriksaan yang teratur agar seluruh bagian payudara teraba.",
-note:"Gunakan tekanan ringan, sedang, dan lebih kuat secara bertahap. Jangan lupa memeriksa area sekitar puting dan ketiak."
-},
-{
 title:"Periksa Saat Berbaring",
-icon:"🛏️",
 description:"Berbaring dengan nyaman. Letakkan bantal kecil di bawah bahu pada sisi yang akan diperiksa dan letakkan tangan di belakang kepala.",
 note:"Raba payudara menggunakan tangan yang berlawanan. Ulangi pada sisi lainnya. Jika menemukan perubahan baru, konsultasikan kepada tenaga kesehatan."
 }
@@ -964,45 +960,48 @@ note:"Raba payudara menggunakan tangan yang berlawanan. Ulangi pada sisi lainnya
 let currentStep = 0;
 
 function updateStep() {
-const step = sadariSteps[currentStep];
+  const step = sadariSteps[currentStep];
+  const illustration = document.getElementById("step-illustration");
+  const visual = document.getElementById("sadari-visual");
 
-document.getElementById("step-number").textContent =
-"LANGKAH " + (currentStep + 1) + " DARI " + sadariSteps.length;
+  document.getElementById("step-number").textContent =
+    "LANGKAH " + (currentStep + 1) + " DARI " + sadariSteps.length;
 
-document.getElementById("step-icon").textContent = step.icon;
-document.getElementById("step-title").textContent = step.title;
-document.getElementById("step-description").textContent = step.description;
-document.getElementById("step-note").textContent = step.note;
+  document.getElementById("step-title").textContent = step.title;
+  document.getElementById("step-description").textContent = step.description;
+  document.getElementById("step-note").textContent = step.note;
 
-document.getElementById("progress-fill").style.width =
-((currentStep + 1) / sadariSteps.length * 100) + "%";
+  visual.setAttribute("data-step", currentStep);
 
-document.getElementById("prev-step").disabled = currentStep === 0;
+  document.getElementById("progress-fill").style.width =
+    ((currentStep + 1) / sadariSteps.length * 100) + "%";
 
-document.getElementById("next-step").textContent =
-currentStep === sadariSteps.length - 1 ? "Ulangi Simulasi ↻" : "Selanjutnya →";
+  document.getElementById("prev-step").disabled = currentStep === 0;
 
-/* Efek animasi saat langkah berganti */
-const illustration = document.getElementById("step-icon");
-illustration.classList.remove("animate");
-void illustration.offsetWidth;
-illustration.classList.add("animate");
+  document.getElementById("next-step").textContent =
+    currentStep === sadariSteps.length - 1
+      ? "Ulangi Simulasi ↻"
+      : "Selanjutnya →";
+
+  illustration.classList.remove("animate");
+  void illustration.offsetWidth;
+  illustration.classList.add("animate");
 }
 
 document.getElementById("next-step").addEventListener("click", () => {
-if (currentStep < sadariSteps.length - 1) {
-currentStep++;
-} else {
-currentStep = 0;
-}
-updateStep();
+  if (currentStep < sadariSteps.length - 1) {
+    currentStep++;
+  } else {
+    currentStep = 0;
+  }
+  updateStep();
 });
 
 document.getElementById("prev-step").addEventListener("click", () => {
-if (currentStep > 0) {
-currentStep--;
-updateStep();
-}
+  if (currentStep > 0) {
+    currentStep--;
+    updateStep();
+  }
 });
 
 updateStep();
@@ -1013,50 +1012,50 @@ updateStep();
 const checkboxes = document.querySelectorAll("#check-items input[type='checkbox']");
 
 function updateChecklist() {
-let count = 0;
+  let count = 0;
+
+  checkboxes.forEach((checkbox) => {
+    const item = checkbox.closest(".check-item");
+
+    if (checkbox.checked) {
+      count++;
+      item.classList.add("selected");
+    } else {
+      item.classList.remove("selected");
+    }
+  });
+
+  document.getElementById("check-count").textContent =
+    count + " perubahan dipilih";
+
+  document.getElementById("check-message").textContent =
+    count === 0
+      ? "Pilih perubahan di atas untuk membaca informasi edukasinya."
+      : "Kamu memilih " + count + " perubahan untuk dipelajari. Perhatikan penjelasannya dan konsultasikan perubahan baru kepada tenaga kesehatan.";
+}
 
 checkboxes.forEach((checkbox) => {
-const item = checkbox.closest(".check-item");
-
-if (checkbox.checked) {
-count++;
-item.classList.add("selected");
-} else {
-item.classList.remove("selected");
-}
-});
-
-document.getElementById("check-count").textContent =
-count + " perubahan dipilih";
-
-document.getElementById("check-message").textContent =
-count === 0
-? "Pilih perubahan di atas untuk membaca informasi edukasinya."
-: "Kamu memilih " + count + " perubahan untuk dipelajari. Perhatikan penjelasannya dan konsultasikan perubahan baru kepada tenaga kesehatan.";
-}
-
-checkboxes.forEach((checkbox) => {
-checkbox.addEventListener("change", updateChecklist);
+  checkbox.addEventListener("change", updateChecklist);
 });
 </script>
 
 <!-- JAVASCRIPT FAQ -->
 <script>
 document.querySelectorAll(".faq-question").forEach((button) => {
-button.addEventListener("click", () => {
-const item = button.closest(".faq-item");
-const isOpen = item.classList.contains("open");
+  button.addEventListener("click", () => {
+    const item = button.closest(".faq-item");
+    const isOpen = item.classList.contains("open");
 
-document.querySelectorAll(".faq-item").forEach((otherItem) => {
-otherItem.classList.remove("open");
-otherItem.querySelector(".faq-icon").textContent = "+";
-});
+    document.querySelectorAll(".faq-item").forEach((otherItem) => {
+      otherItem.classList.remove("open");
+      otherItem.querySelector(".faq-icon").textContent = "+";
+    });
 
-if (!isOpen) {
-item.classList.add("open");
-button.querySelector(".faq-icon").textContent = "−";
-}
-});
+    if (!isOpen) {
+      item.classList.add("open");
+      button.querySelector(".faq-icon").textContent = "−";
+    }
+  });
 });
 </script>
 
@@ -1120,78 +1119,78 @@ let score = 0;
 let answered = false;
 
 function showQuestion() {
-answered = false;
-const q = quizQuestions[currentQuestion];
+  answered = false;
+  const q = quizQuestions[currentQuestion];
 
-document.getElementById("question").textContent =
-(currentQuestion + 1) + ". " + q.question;
+  document.getElementById("question").textContent =
+    (currentQuestion + 1) + ". " + q.question;
 
-document.getElementById("feedback").textContent = "";
-document.getElementById("next-question").disabled = true;
+  document.getElementById("feedback").textContent = "";
+  document.getElementById("next-question").disabled = true;
 
-const answers = document.getElementById("answers");
-answers.innerHTML = "";
+  const answers = document.getElementById("answers");
+  answers.innerHTML = "";
 
-q.answers.forEach((answer, index) => {
-const button = document.createElement("button");
-button.type = "button";
-button.textContent = answer;
-button.addEventListener("click", () => selectAnswer(index));
-answers.appendChild(button);
-});
+  q.answers.forEach((answer, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = answer;
+    button.addEventListener("click", () => selectAnswer(index));
+    answers.appendChild(button);
+  });
 }
 
 function selectAnswer(selected) {
-if (answered) return;
+  if (answered) return;
 
-answered = true;
-const q = quizQuestions[currentQuestion];
-const buttons = document.querySelectorAll("#answers button");
+  answered = true;
+  const q = quizQuestions[currentQuestion];
+  const buttons = document.querySelectorAll("#answers button");
 
-buttons.forEach((button, index) => {
-button.disabled = true;
+  buttons.forEach((button, index) => {
+    button.disabled = true;
 
-if (index === q.correct) {
-button.classList.add("correct");
-} else if (index === selected) {
-button.classList.add("wrong");
-}
-});
+    if (index === q.correct) {
+      button.classList.add("correct");
+    } else if (index === selected) {
+      button.classList.add("wrong");
+    }
+  });
 
-if (selected === q.correct) {
-score++;
-document.getElementById("feedback").textContent =
-"Benar! 💗 " + q.explanation;
-} else {
-document.getElementById("feedback").textContent =
-"Belum tepat. " + q.explanation;
-}
+  if (selected === q.correct) {
+    score++;
+    document.getElementById("feedback").textContent =
+      "Benar! 💗 " + q.explanation;
+  } else {
+    document.getElementById("feedback").textContent =
+      "Belum tepat. " + q.explanation;
+  }
 
-document.getElementById("next-question").disabled = false;
+  document.getElementById("next-question").disabled = false;
 }
 
 document.getElementById("next-question").addEventListener("click", () => {
-currentQuestion++;
+  currentQuestion++;
 
-if (currentQuestion < quizQuestions.length) {
-showQuestion();
-} else {
-document.getElementById("quiz-content").hidden = true;
-document.getElementById("quiz-result").hidden = false;
-document.getElementById("score").textContent =
-"Skor kamu: " + score + " dari " + quizQuestions.length +
-". " + (score === quizQuestions.length
-? "Hebat! Semua jawaban benar! 🎉"
-: "Terus belajar dan kenali kesehatan payudara, ya! 💗");
-}
+  if (currentQuestion < quizQuestions.length) {
+    showQuestion();
+  } else {
+    document.getElementById("quiz-content").hidden = true;
+    document.getElementById("quiz-result").hidden = false;
+    document.getElementById("score").textContent =
+      "Skor kamu: " + score + " dari " + quizQuestions.length +
+      ". " + (score === quizQuestions.length
+        ? "Hebat! Semua jawaban benar! 🎉"
+        : "Terus belajar dan kenali kesehatan payudara, ya! 💗");
+  }
 });
 
 document.getElementById("restart-quiz").addEventListener("click", () => {
-currentQuestion = 0;
-score = 0;
-document.getElementById("quiz-content").hidden = false;
-document.getElementById("quiz-result").hidden = true;
-showQuestion();
+  currentQuestion = 0;
+  score = 0;
+  document.getElementById("quiz-content").hidden = false;
+  document.getElementById("quiz-result").hidden = true;
+  showQuestion();
 });
 
 showQuestion();
@@ -1204,9 +1203,7 @@ document.addEventListener("DOMContentLoaded", () => {
     "section, .card, .panel, .simulator, .checklist-container, .quiz-container, .video, .faq-container"
   );
 
-  if (!("IntersectionObserver" in window)) {
-    return;
-  }
+  if (!("IntersectionObserver" in window)) return;
 
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
@@ -1215,9 +1212,7 @@ document.addEventListener("DOMContentLoaded", () => {
         observer.unobserve(entry.target);
       }
     });
-  }, {
-    threshold: 0.12
-  });
+  }, { threshold: 0.12 });
 
   elements.forEach(element => {
     element.classList.add("reveal");
@@ -1232,14 +1227,14 @@ document.addEventListener("DOMContentLoaded", () => {
 <!-- PENCATATAN PENGUNJUNG -->
 <script>
 fetch("https://pink-awareness-visitor-log-api.mutiarashafa.workers.dev/", {
-method: "POST",
-headers: {
-"Content-Type": "application/json"
-},
-body: JSON.stringify({
-page: window.location.pathname,
-hostname: window.location.hostname
-})
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({
+    page: window.location.pathname,
+    hostname: window.location.hostname
+  })
 })
 .then(response => response.json())
 .then(data => console.log("Visitor logged:", data))

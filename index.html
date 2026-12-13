@@ -1,114 +1,346 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pink Awareness | Know Your Breast</title>
 
 <style>
-:root{--pink:#d96f91;--dark:#a9476a;--soft:#fff0f5;--ink:#49343d;--muted:#806d75}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font:16px/1.7 Arial,sans-serif;color:var(--ink);background:#fffafb}
-header{position:sticky;top:0;background:#fffafbf2;border-bottom:1px solid #f0dce4;padding:15px 5%;display:flex;justify-content:space-between;align-items:center;z-index:2}
-.logo{font-weight:bold;color:var(--dark);letter-spacing:2px}
-nav{display:flex;gap:17px;flex-wrap:wrap}
-nav a{font-size:14px;color:var(--muted);text-decoration:none}
-.hero{padding:75px 7%;background:linear-gradient(130deg,#fff0f5,#f9dce6);display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
-h1{font-size:clamp(38px,6vw,68px);line-height:1.08;margin:15px 0}
-h1 em{color:var(--pink);font-style:normal}
-.hero p,.lead{color:var(--muted);max-width:700px}
-.ribbon{font-size:130px;text-align:center}
-.btn{display:inline-block;background:var(--dark);color:white;padding:12px 20px;border-radius:12px;text-decoration:none;margin:8px 8px 0 0}
-section{padding:58px 7%}
-section.alt{background:#fff3f7}
-.kicker{color:var(--dark);font-size:12px;font-weight:bold;letter-spacing:2px;text-transform:uppercase}
-h2{font-size:clamp(27px,4vw,40px);line-height:1.2;margin:8px 0 12px}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:25px}
-.card,.panel{background:white;border:1px solid #f0dce4;border-radius:18px;padding:22px}
-.card h3{margin-top:0}
-.card p,.panel p,.panel li{color:var(--muted)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.note{background:#fff0f5;border-left:4px solid var(--pink);padding:17px;border-radius:10px;margin-top:18px}
-details{background:white;border:1px solid #f0dce4;border-radius:13px;padding:15px;margin:10px 0}
-summary{font-weight:bold;cursor:pointer}
-.video{background:#fff0f5;border:1px dashed var(--pink);border-radius:18px;text-align:center;padding:35px}
-footer{padding:28px 7%;background:#f8e6ed;color:var(--muted);font-size:14px}
+:root {
+  --pink: #d96f91;
+  --dark: #a9476a;
+  --soft: #fff0f5;
+  --ink: #49343d;
+  --muted: #806d75;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font: 16px/1.7 Arial, sans-serif;
+  color: var(--ink);
+  background: #fffafb;
+}
+header {
+  position: sticky;
+  top: 0;
+  background: #fffafbf2;
+  border-bottom: 1px solid #f0dce4;
+  padding: 15px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 10;
+}
+.logo {
+  font-weight: bold;
+  color: var(--dark);
+  letter-spacing: 2px;
+  text-decoration: none;
+}
+nav {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+nav a {
+  font-size: 13px;
+  color: var(--muted);
+  text-decoration: none;
+}
+nav a:hover { color: var(--dark); }
+.hero {
+  padding: 75px 7%;
+  background: linear-gradient(130deg,#fff0f5,#f9dce6);
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 30px;
+  align-items: center;
+}
+h1 {
+  font-size: clamp(38px,6vw,68px);
+  line-height: 1.08;
+  margin: 15px 0;
+}
+h1 em { color: var(--pink); font-style: normal; }
+.hero p,.lead { color: var(--muted); max-width: 700px; }
+.ribbon { font-size: 130px; text-align: center; }
+.btn {
+  display: inline-block;
+  background: var(--dark);
+  color: white;
+  padding: 12px 20px;
+  border-radius: 12px;
+  text-decoration: none;
+  margin: 8px 8px 0 0;
+}
+section { padding: 58px 7%; }
+section.alt { background: #fff3f7; }
+.kicker {
+  color: var(--dark);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+h2 {
+  font-size: clamp(27px,4vw,40px);
+  line-height: 1.2;
+  margin: 8px 0 12px;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 16px;
+  margin-top: 25px;
+}
+.card,.panel {
+  background: white;
+  border: 1px solid #f0dce4;
+  border-radius: 18px;
+  padding: 22px;
+}
+.card h3 { margin-top: 0; }
+.card p,.panel p,.panel li { color: var(--muted); }
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.note {
+  background: #fff0f5;
+  border-left: 4px solid var(--pink);
+  padding: 17px;
+  border-radius: 10px;
+  margin-top: 18px;
+}
+details {
+  background: white;
+  border: 1px solid #f0dce4;
+  border-radius: 13px;
+  padding: 15px;
+  margin: 10px 0;
+}
+summary { font-weight: bold; cursor: pointer; }
+.video {
+  background: #fff0f5;
+  border: 1px dashed var(--pink);
+  border-radius: 18px;
+  text-align: center;
+  padding: 35px;
+}
+footer {
+  padding: 28px 7%;
+  background: #f8e6ed;
+  color: var(--muted);
+  font-size: 14px;
+}
 
-/* INTERACTIVE QUIZ */
-.quiz-section{
-  padding:70px 8%;
-  background:#fff0f5;
+/* SIMULASI SADARI */
+.simulator {
+  max-width: 800px;
+  margin: 25px auto 0;
+  background: white;
+  border: 1px solid #f0dce4;
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 5px 25px #d96f9120;
 }
-.quiz-container{
-  max-width:750px;
-  margin:auto;
-  padding:35px;
-  background:white;
-  border-radius:20px;
-  box-shadow:0 5px 25px #d96f9120;
+.progress-track {
+  height: 8px;
+  background: #f4dce5;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 12px 0 25px;
 }
-.quiz-container h2{
-  color:#a9476a;
-  margin-bottom:12px;
+.progress-fill {
+  height: 100%;
+  width: 25%;
+  background: var(--pink);
+  transition: width .3s;
 }
-.quiz-container h3{
-  color:#49343d;
-  line-height:1.5;
+.step-number {
+  color: var(--dark);
+  font-size: 13px;
+  font-weight: bold;
 }
-#answers{
-  display:grid;
-  gap:12px;
-  margin:25px 0;
+.step-illustration {
+  background: #fff0f5;
+  border-radius: 15px;
+  padding: 25px;
+  text-align: center;
+  font-size: 65px;
+  margin: 18px 0;
 }
-#answers button{
-  padding:14px;
-  text-align:left;
-  background:#fff5f8;
-  color:#49343d;
-  border:1px solid #f0c6d5;
-  border-radius:10px;
-  cursor:pointer;
+.sim-buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 25px;
 }
-#answers button:hover{background:#fce1eb}
-#answers button:disabled{cursor:default}
-#answers button.correct{
-  background:#e2f5e8;
-  border-color:#69ad7b;
+.primary-btn,.secondary-btn {
+  padding: 12px 22px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
 }
-#answers button.wrong{
-  background:#ffe3e3;
-  border-color:#d87979;
+.primary-btn {
+  background: var(--dark);
+  color: white;
+  border: none;
 }
-#feedback{
-  font-weight:bold;
-  line-height:1.6;
+.secondary-btn {
+  background: white;
+  color: var(--dark);
+  border: 1px solid var(--pink);
 }
-#next-question,#restart-quiz{
-  padding:13px 24px;
-  border:none;
-  border-radius:10px;
-  background:#bd5278;
-  color:white;
-  cursor:pointer;
-}
-#next-question:disabled{
-  opacity:0.5;
-  cursor:not-allowed;
-}
-#quiz-result{
-  text-align:center;
-  padding:20px;
+.primary-btn:disabled,.secondary-btn:disabled {
+  opacity: .4;
+  cursor: not-allowed;
 }
 
-@media(max-width:720px){
-  .hero,.two{grid-template-columns:1fr}
-  .cards{grid-template-columns:1fr}
-  .ribbon{font-size:90px}
-  header{align-items:flex-start;gap:12px;flex-direction:column}
-  nav{gap:10px}
-  .quiz-container{padding:22px}
+/* CHECKLIST */
+.checklist-container {
+  max-width: 800px;
+  margin: 25px auto 0;
+  background: white;
+  border: 1px solid #f0dce4;
+  border-radius: 18px;
+  padding: 25px;
+}
+.check-item {
+  padding: 15px;
+  border: 1px solid #f0dce4;
+  border-radius: 12px;
+  margin: 12px 0;
+  cursor: pointer;
+}
+.check-item label {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  cursor: pointer;
+  font-weight: bold;
+}
+.check-item input {
+  accent-color: var(--dark);
+  width: 18px;
+  height: 18px;
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+.check-detail {
+  display: none;
+  margin: 12px 0 0 30px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.check-item.selected {
+  background: #fff5f8;
+  border-color: var(--pink);
+}
+.check-item.selected .check-detail { display: block; }
+.check-summary {
+  background: #fff0f5;
+  padding: 15px;
+  border-radius: 12px;
+  margin-top: 18px;
+}
+
+/* FAQ */
+.faq-container {
+  max-width: 800px;
+  margin: 25px auto 0;
+}
+.faq-item {
+  background: white;
+  border: 1px solid #f0dce4;
+  border-radius: 13px;
+  margin: 12px 0;
+  overflow: hidden;
+}
+.faq-question {
+  width: 100%;
+  padding: 18px;
+  background: white;
+  border: none;
+  color: var(--ink);
+  font-weight: bold;
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+}
+.faq-answer {
+  display: none;
+  padding: 0 18px 18px;
+  color: var(--muted);
+}
+.faq-item.open .faq-answer { display: block; }
+.faq-icon { color: var(--dark); }
+
+/* KUIS */
+.quiz-container {
+  max-width: 750px;
+  margin: 25px auto 0;
+  padding: 35px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 5px 25px #d96f9120;
+}
+.quiz-container h2 { color: var(--dark); }
+.quiz-container h3 { color: var(--ink); line-height: 1.5; }
+#answers {
+  display: grid;
+  gap: 12px;
+  margin: 25px 0;
+}
+#answers button {
+  padding: 14px;
+  text-align: left;
+  background: #fff5f8;
+  color: var(--ink);
+  border: 1px solid #f0c6d5;
+  border-radius: 10px;
+  cursor: pointer;
+}
+#answers button:hover { background: #fce1eb; }
+#answers button:disabled { cursor: default; }
+#answers button.correct {
+  background: #e2f5e8;
+  border-color: #69ad7b;
+}
+#answers button.wrong {
+  background: #ffe3e3;
+  border-color: #d87979;
+}
+#feedback { font-weight: bold; line-height: 1.6; }
+#next-question,#restart-quiz {
+  padding: 13px 24px;
+  border: none;
+  border-radius: 10px;
+  background: #bd5278;
+  color: white;
+  cursor: pointer;
+}
+#next-question:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+#quiz-result { text-align: center; padding: 20px; }
+
+@media(max-width:720px) {
+  .hero,.two { grid-template-columns: 1fr; }
+  .cards { grid-template-columns: 1fr; }
+  .ribbon { font-size: 90px; }
+  header { align-items: flex-start; gap: 12px; flex-direction: column; }
+  nav { gap: 10px; }
+  nav a { font-size: 12px; }
+  .simulator,.quiz-container,.checklist-container { padding: 20px; }
+  .sim-buttons { flex-wrap: wrap; }
 }
 </style>
 </head>
@@ -120,15 +352,19 @@ footer{padding:28px 7%;background:#f8e6ed;color:var(--muted);font-size:14px}
 <nav>
 <a href="#kenali">Kesehatan Payudara</a>
 <a href="#sadari">SADARI</a>
+<a href="#simulasi">Simulasi</a>
 <a href="#tanda">Tanda Perubahan</a>
+<a href="#checklist">Checklist</a>
 <a href="#risiko">Faktor Risiko</a>
 <a href="#cegah">Pencegahan</a>
 <a href="#video">Video</a>
+<a href="#faq">FAQ</a>
 </nav>
 </header>
 
 <main>
 
+<!-- BERANDA -->
 <div class="hero" id="home">
 <div>
 <span class="kicker">Edukasi Kesehatan Payudara</span>
@@ -140,18 +376,29 @@ footer{padding:28px 7%;background:#f8e6ed;color:var(--muted);font-size:14px}
 <div class="ribbon">🎀</div>
 </div>
 
+<!-- KESEHATAN PAYUDARA -->
 <section id="kenali">
 <span class="kicker">01 / Kenali Tubuhmu</span>
 <h2>Kesehatan Payudara</h2>
 <p class="lead">Bentuk dan ukuran payudara dapat berbeda pada setiap perempuan. Mengenali kondisi normal payudara sendiri membantu menyadari perubahan baru yang tidak biasa.</p>
 <div class="cards">
-<article class="card"><h3>🌸 Kenali Kondisi Normal</h3><p>Perhatikan bentuk, ukuran, kulit, dan puting payudara.</p></article>
-<article class="card"><h3>🩷 Perhatikan Perubahan</h3><p>Waspadai benjolan, perubahan kulit atau bentuk, puting tertarik ke dalam, dan cairan yang tidak biasa.</p></article>
-<article class="card"><h3>🌿 Jaga Kesehatan</h3><p>Terapkan gaya hidup sehat dan konsultasikan keluhan kepada tenaga kesehatan.</p></article>
+<article class="card">
+<h3>🌸 Kenali Kondisi Normal</h3>
+<p>Perhatikan bentuk, ukuran, kulit, dan puting payudara.</p>
+</article>
+<article class="card">
+<h3>🩷 Perhatikan Perubahan</h3>
+<p>Waspadai benjolan, perubahan kulit atau bentuk, puting tertarik ke dalam, dan cairan yang tidak biasa.</p>
+</article>
+<article class="card">
+<h3>🌿 Jaga Kesehatan</h3>
+<p>Terapkan gaya hidup sehat dan konsultasikan keluhan kepada tenaga kesehatan.</p>
+</article>
 </div>
 <div class="note">Tidak semua benjolan atau perubahan payudara berarti kanker. Namun, perubahan baru tetap perlu diperiksa tenaga kesehatan.</div>
 </section>
 
+<!-- SADARI -->
 <section class="alt" id="sadari">
 <span class="kicker">02 / Deteksi Dini</span>
 <h2>Apa Itu SADARI?</h2>
@@ -159,98 +406,242 @@ footer{padding:28px 7%;background:#f8e6ed;color:var(--muted);font-size:14px}
 <div class="two">
 <div class="panel">
 <h3>Waktu Melakukan SADARI</h3>
-<p>SADARI dilakukan setiap bulan, idealnya 7–10 hari setelah menstruasi.</p>
-<div class="note">SADARI membantu mengenali perubahan, tetapi bukan pengganti pemeriksaan klinis oleh tenaga kesehatan.</div>
+<p>SADARI dapat dilakukan setiap bulan. Bagi yang masih menstruasi, waktu yang nyaman biasanya beberapa hari setelah menstruasi selesai, ketika payudara tidak terlalu sensitif.</p>
+<div class="note">SADARI membantu mengenali perubahan, tetapi bukan pengganti pemeriksaan klinis atau skrining yang dianjurkan tenaga kesehatan.</div>
 </div>
 <div class="panel">
 <h3>Tiga Cara Utama</h3>
-<ol><li>Saat Mandi</li><li>Saat Bercermin</li><li>Saat Berbaring</li></ol>
+<ol>
+<li>Saat bercermin</li>
+<li>Saat meraba payudara</li>
+<li>Saat berbaring</li>
+</ol>
 </div>
 </div>
 </section>
 
+<!-- SIMULASI SADARI -->
+<section id="simulasi">
+<span class="kicker">03 / Belajar Interaktif</span>
+<h2>Simulasi Langkah-Langkah SADARI</h2>
+<p class="lead">Pelajari langkah pemeriksaan payudara sendiri secara bertahap melalui simulasi berikut.</p>
+
+<div class="simulator">
+<div class="step-number" id="step-number">LANGKAH 1 DARI 4</div>
+<div class="progress-track">
+<div class="progress-fill" id="progress-fill"></div>
+</div>
+
+<div class="step-illustration" id="step-icon">🪞</div>
+<h3 id="step-title">Amati di Depan Cermin</h3>
+<p id="step-description">Berdirilah di depan cermin dengan posisi tubuh tegak dan kedua tangan di samping tubuh.</p>
+
+<div class="note" id="step-note">
+Perhatikan bentuk, ukuran, kulit, dan puting payudara.
+</div>
+
+<div class="sim-buttons">
+<button class="secondary-btn" id="prev-step" type="button" disabled>Sebelumnya</button>
+<button class="primary-btn" id="next-step" type="button">Selanjutnya →</button>
+</div>
+</div>
+<p class="lead" style="font-size:13px;margin-top:15px;">Simulasi ini merupakan media edukasi. Jika menemukan perubahan yang tidak biasa, konsultasikan kepada tenaga kesehatan.</p>
+</section>
+
+<!-- LANGKAH PEMERIKSAAN -->
 <section>
-<span class="kicker">03 / Langkah Pemeriksaan</span>
+<span class="kicker">04 / Langkah Pemeriksaan</span>
 <h2>Bagaimana Cara Melakukan SADARI?</h2>
+
 <details open>
-<summary>1. SADARI Saat Mandi</summary>
-<ul>
-<li>Raba seluruh area payudara dengan tiga jari.</li>
-<li>Gunakan gerakan melingkar dari bagian luar menuju puting.</li>
-<li>Perhatikan benjolan atau perubahan tekstur.</li>
-<li>Periksa juga area ketiak.</li>
-</ul>
-</details>
-<details>
-<summary>2. SADARI Saat Bercermin</summary>
+<summary>1. SADARI Saat Bercermin</summary>
 <ul>
 <li>Amati kedua payudara dengan tangan di samping tubuh.</li>
 <li>Perhatikan perubahan bentuk, ukuran, kulit, dan puting.</li>
-<li>Angkat satu tangan dan raba payudara sisi tersebut dengan tangan lainnya.</li>
-<li>Ulangi pada sisi sebaliknya.</li>
+<li>Angkat kedua tangan dan amati kembali.</li>
+<li>Perhatikan apakah ada perubahan yang tidak biasa.</li>
 </ul>
 </details>
+
+<details>
+<summary>2. SADARI Saat Meraba</summary>
+<ul>
+<li>Gunakan tiga jari bagian tengah untuk meraba payudara.</li>
+<li>Raba seluruh area payudara secara sistematis.</li>
+<li>Gunakan tekanan ringan, sedang, dan lebih kuat secara bertahap.</li>
+<li>Periksa juga area ketiak.</li>
+</ul>
+</details>
+
 <details>
 <summary>3. SADARI Saat Berbaring</summary>
 <ul>
-<li>Letakkan bantal di bawah bahu kanan dan tangan kanan di belakang kepala.</li>
-<li>Dengan tiga jari tangan kiri, raba payudara kanan secara sistematis.</li>
-<li>Gunakan tekanan ringan, sedang, lalu lebih kuat secara bertahap.</li>
-<li>Ulangi pada sisi sebaliknya.</li>
+<li>Berbaring dengan nyaman dan letakkan bantal kecil di bawah bahu.</li>
+<li>Letakkan tangan di belakang kepala pada sisi yang diperiksa.</li>
+<li>Gunakan tangan yang berlawanan untuk meraba payudara.</li>
+<li>Ulangi pemeriksaan pada sisi lainnya.</li>
 </ul>
 </details>
 </section>
 
+<!-- TANDA PERUBAHAN -->
 <section class="alt" id="tanda">
-<span class="kicker">04 / Kenali Perubahan</span>
+<span class="kicker">05 / Kenali Perubahan</span>
 <h2>Tanda yang Perlu Diperhatikan</h2>
 <div class="cards">
-<article class="card"><h3>Benjolan</h3><p>Benjolan baru pada payudara atau ketiak.</p></article>
-<article class="card"><h3>Perubahan Bentuk</h3><p>Perubahan ukuran, bentuk, atau posisi payudara.</p></article>
-<article class="card"><h3>Perubahan Puting</h3><p>Puting yang baru tertarik ke dalam atau perubahan kulit sekitarnya.</p></article>
-<article class="card"><h3>Cairan Abnormal</h3><p>Cairan dari puting tanpa rangsangan, terutama bila berdarah.</p></article>
-<article class="card"><h3>Kulit seperti Kulit Jeruk</h3><p>Kulit menebal, mengerut, atau pori tampak menonjol.</p></article>
-<article class="card"><h3>Luka atau Kemerahan</h3><p>Perubahan kulit yang tidak biasa dan tidak membaik.</p></article>
+<article class="card">
+<h3>Benjolan</h3>
+<p>Benjolan baru pada payudara atau ketiak.</p>
+</article>
+<article class="card">
+<h3>Perubahan Bentuk</h3>
+<p>Perubahan ukuran, bentuk, atau posisi payudara.</p>
+</article>
+<article class="card">
+<h3>Perubahan Puting</h3>
+<p>Puting yang baru tertarik ke dalam atau perubahan kulit sekitarnya.</p>
+</article>
+<article class="card">
+<h3>Cairan Abnormal</h3>
+<p>Cairan dari puting tanpa rangsangan, terutama bila berdarah.</p>
+</article>
+<article class="card">
+<h3>Kulit seperti Kulit Jeruk</h3>
+<p>Kulit menebal, mengerut, atau pori tampak menonjol.</p>
+</article>
+<article class="card">
+<h3>Luka atau Kemerahan</h3>
+<p>Perubahan kulit yang tidak biasa dan tidak membaik.</p>
+</article>
 </div>
-<div class="note"><b>Kapan Perlu Periksa?</b><br>Jika menemukan benjolan atau perubahan baru, konsultasikan kepada dokter atau tenaga kesehatan. Jangan menunggu sampai terasa nyeri!</div>
+<div class="note">
+<b>Kapan Perlu Periksa?</b><br>
+Jika menemukan benjolan atau perubahan baru, konsultasikan kepada dokter atau tenaga kesehatan. Jangan menunggu sampai terasa nyeri.
+</div>
 </section>
 
+<!-- CHECKLIST -->
+<section id="checklist">
+<span class="kicker">06 / Kenali Perubahan Tubuh</span>
+<h2>Checklist Perubahan Payudara</h2>
+<p class="lead">Pilih perubahan yang ingin kamu pelajari. Setiap pilihan akan menampilkan penjelasan edukasi agar kamu lebih memahami perubahan yang perlu diperhatikan.</p>
+
+<div class="checklist-container">
+<div id="check-items">
+
+<div class="check-item">
+<label>
+<input type="checkbox">
+<span>Benjolan baru pada payudara atau ketiak</span>
+</label>
+<p class="check-detail">Benjolan baru dapat disebabkan oleh berbagai kondisi, tidak selalu kanker. Namun, benjolan yang baru ditemukan perlu diperiksa oleh tenaga kesehatan.</p>
+</div>
+
+<div class="check-item">
+<label>
+<input type="checkbox">
+<span>Perubahan bentuk atau ukuran payudara</span>
+</label>
+<p class="check-detail">Perhatikan perubahan bentuk atau ukuran yang baru terjadi, terutama jika hanya pada satu sisi dan berbeda dari kondisi biasanya.</p>
+</div>
+
+<div class="check-item">
+<label>
+<input type="checkbox">
+<span>Puting baru tertarik ke dalam</span>
+</label>
+<p class="check-detail">Puting yang baru tertarik ke dalam atau mengalami perubahan posisi perlu diperhatikan dan dikonsultasikan kepada tenaga kesehatan.</p>
+</div>
+
+<div class="check-item">
+<label>
+<input type="checkbox">
+<span>Cairan tidak biasa dari puting</span>
+</label>
+<p class="check-detail">Cairan yang keluar tanpa dipencet, terutama cairan berdarah atau hanya dari satu sisi, perlu dievaluasi oleh tenaga kesehatan.</p>
+</div>
+
+<div class="check-item">
+<label>
+<input type="checkbox">
+<span>Kulit menebal atau seperti kulit jeruk</span>
+</label>
+<p class="check-detail">Perubahan tekstur kulit, pori yang tampak menonjol, atau kulit yang mengerut merupakan perubahan yang perlu diperiksa.</p>
+</div>
+
+<div class="check-item">
+<label>
+<input type="checkbox">
+<span>Kemerahan, luka, atau perubahan kulit yang tidak membaik</span>
+</label>
+<p class="check-detail">Perubahan kulit yang menetap atau tidak biasa sebaiknya dikonsultasikan agar penyebabnya dapat diketahui.</p>
+</div>
+
+</div>
+
+<div class="check-summary">
+<b id="check-count">0 perubahan dipilih</b>
+<p id="check-message">Pilih perubahan di atas untuk membaca informasi edukasinya.</p>
+</div>
+
+<p style="font-size:13px;color:var(--muted);">Catatan: Checklist ini hanya untuk edukasi dan membantu mengenali perubahan payudara. Checklist ini bukan alat diagnosis dan tidak dapat menentukan apakah seseorang mengalami kanker payudara.</p>
+</div>
+</section>
+
+<!-- FAKTOR RISIKO -->
 <section id="risiko">
-<span class="kicker">05 / Pahami Risikonya</span>
+<span class="kicker">07 / Pahami Risikonya</span>
 <h2>Faktor Risiko Kanker Payudara</h2>
 <div class="cards">
-<article class="card"><h3>Riwayat Keluarga</h3><p>Memiliki keluarga dengan riwayat kanker payudara dapat meningkatkan risiko.</p></article>
-<article class="card"><h3>Riwayat Menstruasi</h3><p>Menarche dini atau menopause terlambat dapat memperpanjang paparan hormon estrogen.</p></article>
-<article class="card"><h3>Riwayat Menyusui</h3><p>Tidak pernah menyusui dikaitkan dengan risiko yang sedikit lebih tinggi.</p></article>
-<article class="card"><h3>Obesitas dan Gaya Hidup</h3><p>Kelebihan berat badan, kurang aktivitas fisik, merokok, dan alkohol dapat berkaitan dengan peningkatan risiko.</p></article>
-<article class="card"><h3>Terapi Hormon</h3><p>Terapi hormon tertentu dalam jangka panjang dapat memengaruhi risiko.</p></article>
+<article class="card">
+<h3>Riwayat Keluarga</h3>
+<p>Memiliki keluarga dengan riwayat kanker payudara dapat meningkatkan risiko.</p>
+</article>
+<article class="card">
+<h3>Riwayat Menstruasi</h3>
+<p>Menarche dini atau menopause terlambat dapat memperpanjang paparan hormon estrogen.</p>
+</article>
+<article class="card">
+<h3>Riwayat Menyusui</h3>
+<p>Tidak pernah menyusui dikaitkan dengan risiko yang sedikit lebih tinggi.</p>
+</article>
+<article class="card">
+<h3>Obesitas dan Gaya Hidup</h3>
+<p>Kelebihan berat badan, kurang aktivitas fisik, merokok, dan alkohol dapat berkaitan dengan peningkatan risiko.</p>
+</article>
+<article class="card">
+<h3>Terapi Hormon</h3>
+<p>Terapi hormon tertentu dalam jangka panjang dapat memengaruhi risiko.</p>
+</article>
 </div>
 </section>
 
+<!-- PENCEGAHAN -->
 <section class="alt" id="cegah">
-<span class="kicker">06 / Langkah Perlindungan</span>
+<span class="kicker">08 / Langkah Perlindungan</span>
 <h2>Upaya Menjaga Kesehatan Payudara</h2>
 <div class="two">
 <div class="panel">
 <h3>Terapkan Gaya Hidup Sehat</h3>
 <ul>
-<li>Aktif bergerak dan berolahraga sesuai kemampuan</li>
-<li>Konsumsi makanan bergizi seimbang</li>
-<li>Hindari rokok dan alkohol</li>
-<li>Jaga pola tidur dan kelola stres</li>
+<li>Aktif bergerak dan berolahraga sesuai kemampuan.</li>
+<li>Konsumsi makanan bergizi seimbang.</li>
+<li>Hindari rokok dan alkohol.</li>
+<li>Jaga pola tidur dan kelola stres.</li>
 </ul>
 </div>
 <div class="panel">
 <h3>Kenali Pemeriksaan Deteksi Dini</h3>
-<p><b>SADARI:</b> Mengenali perubahan payudara sendiri</p>
-<p><b>SADANIS:</b> Pemeriksaan payudara klinis oleh tenaga kesehatan</p>
-<p><b>Mamografi:</b> Pemeriksaan pencitraan yang penggunaannya disesuaikan usia dan faktor risiko</p>
+<p><b>SADARI:</b> Mengenali perubahan payudara sendiri.</p>
+<p><b>SADANIS:</b> Pemeriksaan payudara klinis oleh tenaga kesehatan.</p>
+<p><b>Mamografi:</b> Pemeriksaan pencitraan yang penggunaannya disesuaikan usia dan faktor risiko.</p>
 </div>
 </div>
 </section>
 
+<!-- VIDEO -->
 <section id="video">
-<span class="kicker">07 / Media Pembelajaran</span>
+<span class="kicker">09 / Media Pembelajaran</span>
 <h2>Video Cara Melakukan SADARI</h2>
 <div class="video">
 <h3>Video Tutorial SADARI</h3>
@@ -266,13 +657,84 @@ allowfullscreen>
 </div>
 </section>
 
-<!-- KUIS INTERAKTIF DI AKHIR MATERI -->
-<section id="quiz" class="quiz-section">
-<div class="quiz-container">
-<span class="kicker">Uji Pengetahuanmu</span>
-<h2>Seberapa Kenal Kamu dengan Kesehatan Payudara?</h2>
-<p>Yuk, jawab pertanyaan berikut untuk menguji pengetahuanmu!</p>
+<!-- FAQ -->
+<section class="alt" id="faq">
+<span class="kicker">10 / Tanya Jawab</span>
+<h2>Pertanyaan yang Sering Ditanyakan</h2>
+<p class="lead">Temukan jawaban dari beberapa pertanyaan umum seputar kesehatan payudara dan SADARI.</p>
 
+<div class="faq-container">
+
+<div class="faq-item">
+<button class="faq-question" type="button">
+Apakah semua benjolan pada payudara berarti kanker?
+<span class="faq-icon">+</span>
+</button>
+<div class="faq-answer">
+Tidak. Benjolan pada payudara dapat disebabkan oleh berbagai kondisi, seperti kista atau fibroadenoma. Namun, benjolan baru tetap perlu diperiksa oleh tenaga kesehatan.
+</div>
+</div>
+
+<div class="faq-item">
+<button class="faq-question" type="button">
+Apakah SADARI dapat mendeteksi kanker payudara?
+<span class="faq-icon">+</span>
+</button>
+<div class="faq-answer">
+SADARI membantu seseorang mengenali perubahan pada payudara. Namun, SADARI tidak dapat memastikan adanya kanker dan bukan pengganti pemeriksaan medis atau skrining yang dianjurkan.
+</div>
+</div>
+
+<div class="faq-item">
+<button class="faq-question" type="button">
+Kapan waktu yang tepat untuk melakukan SADARI?
+<span class="faq-icon">+</span>
+</button>
+<div class="faq-answer">
+SADARI dapat dilakukan setiap bulan. Bagi perempuan yang masih menstruasi, waktu yang nyaman biasanya beberapa hari setelah menstruasi selesai.
+</div>
+</div>
+
+<div class="faq-item">
+<button class="faq-question" type="button">
+Apakah SADARI harus dilakukan setiap hari?
+<span class="faq-icon">+</span>
+</button>
+<div class="faq-answer">
+Tidak. SADARI dapat dilakukan secara rutin setiap bulan. Tujuannya adalah mengenali kondisi normal payudara dan menyadari perubahan baru.
+</div>
+</div>
+
+<div class="faq-item">
+<button class="faq-question" type="button">
+Apa yang harus dilakukan jika menemukan perubahan payudara?
+<span class="faq-icon">+</span>
+</button>
+<div class="faq-answer">
+Jangan panik atau langsung menyimpulkan bahwa perubahan tersebut adalah kanker. Konsultasikan kepada dokter atau tenaga kesehatan agar dapat dilakukan pemeriksaan lebih lanjut.
+</div>
+</div>
+
+<div class="faq-item">
+<button class="faq-question" type="button">
+Apakah laki-laki juga dapat mengalami kanker payudara?
+<span class="faq-icon">+</span>
+</button>
+<div class="faq-answer">
+Ya. Meskipun lebih jarang, laki-laki juga dapat mengalami kanker payudara. Benjolan atau perubahan pada area payudara laki-laki juga perlu diperiksakan.
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- KUIS -->
+<section id="quiz">
+<span class="kicker">11 / Uji Pengetahuanmu</span>
+<h2>Seberapa Kenal Kamu dengan Kesehatan Payudara?</h2>
+<p class="lead">Setelah mempelajari materi, yuk uji pengetahuanmu melalui kuis berikut!</p>
+
+<div class="quiz-container">
 <div id="quiz-content">
 <h3 id="question">Pertanyaan akan muncul di sini</h3>
 <div id="answers"></div>
@@ -288,11 +750,12 @@ allowfullscreen>
 </div>
 </section>
 
-<section class="alt">
-<span class="kicker">Referensi</span>
-<h2>Sumber Informasi</h2>
+<!-- REFERENSI -->
+<section class="alt" id="referensi">
+<span class="kicker">12 / Sumber Informasi</span>
+<h2>Referensi</h2>
 <ol>
-<li>Dianita, E. M., Fuadiati, L. L., & Alizain, A. A. (2025). <i>Peningkatan pengetahuan terhadap deteksi dini kanker payudara pada remaja.</i> Tahta Media Group.</li>
+<li>Dianita, E. M., Fuadiati, L. L., &amp; Alizain, A. A. (2025). <i>Peningkatan pengetahuan terhadap deteksi dini kanker payudara pada remaja.</i> Tahta Media Group.</li>
 <li>Kementerian Kesehatan RI. (2025). <i>Deteksi dini kanker payudara: Semakin cepat semakin besar peluang sembuh.</i> <a href="https://keslan.kemkes.go.id/view_artikel/4168/deteksi-dini-kanker-payudara-breast-cancer-semakin-cepat-semakin-besar-peluang-sembuh">Baca artikel</a>.</li>
 <li>Kementerian Kesehatan RI. (2022). <i>SADARI untuk deteksi dini kanker payudara.</i> <a href="https://keslan.kemkes.go.id/view_artikel/669/sadari-untuk-deteksi-dini-kanker-payudara">Baca artikel</a>.</li>
 </ol>
@@ -306,129 +769,283 @@ allowfullscreen>
 Awareness today, Healthier tomorrow
 </footer>
 
+<!-- JAVASCRIPT SIMULASI SADARI -->
+<script>
+const sadariSteps = [
+{
+title:"Amati di Depan Cermin",
+icon:"🪞",
+description:"Berdirilah di depan cermin dengan posisi tubuh tegak dan kedua tangan di samping tubuh. Amati kedua payudara.",
+note:"Perhatikan bentuk, ukuran, kulit, dan puting. Angkat kedua tangan, lalu amati kembali apakah terdapat perubahan."
+},
+{
+title:"Periksa Saat Mandi",
+icon:"🚿",
+description:"Saat mandi, gunakan jari-jari tangan untuk meraba seluruh area payudara secara perlahan.",
+note:"Gunakan bagian datar dari tiga jari tengah. Periksa juga area sekitar ketiak dan perhatikan adanya benjolan atau perubahan."
+},
+{
+title:"Raba Seluruh Area Payudara",
+icon:"🩷",
+description:"Gunakan pola pemeriksaan yang teratur agar seluruh bagian payudara teraba.",
+note:"Gunakan tekanan ringan, sedang, dan lebih kuat secara bertahap. Jangan lupa memeriksa area sekitar puting dan ketiak."
+},
+{
+title:"Periksa Saat Berbaring",
+icon:"🛏️",
+description:"Berbaring dengan nyaman. Letakkan bantal kecil di bawah bahu pada sisi yang akan diperiksa dan letakkan tangan di belakang kepala.",
+note:"Raba payudara menggunakan tangan yang berlawanan. Ulangi pada sisi lainnya. Jika menemukan perubahan baru, konsultasikan kepada tenaga kesehatan."
+}
+];
+
+let currentStep = 0;
+
+function updateStep() {
+const step = sadariSteps[currentStep];
+
+document.getElementById("step-number").textContent =
+"LANGKAH " + (currentStep + 1) + " DARI " + sadariSteps.length;
+
+document.getElementById("step-icon").textContent = step.icon;
+document.getElementById("step-title").textContent = step.title;
+document.getElementById("step-description").textContent = step.description;
+document.getElementById("step-note").textContent = step.note;
+
+document.getElementById("progress-fill").style.width =
+((currentStep + 1) / sadariSteps.length * 100) + "%";
+
+document.getElementById("prev-step").disabled = currentStep === 0;
+
+document.getElementById("next-step").textContent =
+currentStep === sadariSteps.length - 1 ? "Ulangi Simulasi ↻" : "Selanjutnya →";
+}
+
+document.getElementById("next-step").addEventListener("click", () => {
+if (currentStep < sadariSteps.length - 1) {
+currentStep++;
+} else {
+currentStep = 0;
+}
+updateStep();
+});
+
+document.getElementById("prev-step").addEventListener("click", () => {
+if (currentStep > 0) {
+currentStep--;
+updateStep();
+}
+});
+
+updateStep();
+</script>
+
+<!-- JAVASCRIPT CHECKLIST -->
+<script>
+const checkboxes = document.querySelectorAll("#check-items input[type='checkbox']");
+
+function updateChecklist() {
+let count = 0;
+
+checkboxes.forEach((checkbox) => {
+const item = checkbox.closest(".check-item");
+
+if (checkbox.checked) {
+count++;
+item.classList.add("selected");
+} else {
+item.classList.remove("selected");
+}
+});
+
+document.getElementById("check-count").textContent =
+count + " perubahan dipilih";
+
+document.getElementById("check-message").textContent =
+count === 0
+? "Pilih perubahan di atas untuk membaca informasi edukasinya."
+: "Kamu memilih " + count + " perubahan untuk dipelajari. Perhatikan penjelasannya dan konsultasikan perubahan baru kepada tenaga kesehatan.";
+}
+
+checkboxes.forEach((checkbox) => {
+checkbox.addEventListener("change", updateChecklist);
+});
+</script>
+
+<!-- JAVASCRIPT FAQ -->
+<script>
+document.querySelectorAll(".faq-question").forEach((button) => {
+button.addEventListener("click", () => {
+const item = button.closest(".faq-item");
+const isOpen = item.classList.contains("open");
+
+document.querySelectorAll(".faq-item").forEach((otherItem) => {
+otherItem.classList.remove("open");
+otherItem.querySelector(".faq-icon").textContent = "+";
+});
+
+if (!isOpen) {
+item.classList.add("open");
+button.querySelector(".faq-icon").textContent = "−";
+}
+});
+});
+</script>
+
 <!-- JAVASCRIPT KUIS -->
 <script>
 const quizQuestions = [
 {
 question:"Apakah semua benjolan pada payudara berarti kanker?",
-answers:["Ya, semua benjolan adalah kanker","Tidak, benjolan bisa disebabkan kondisi lain","Benjolan tidak perlu diperiksa"],
+answers:[
+"Ya, semua benjolan adalah kanker",
+"Tidak, benjolan bisa disebabkan kondisi lain",
+"Benjolan tidak perlu diperiksa"
+],
 correct:1,
-explanation:"Benar! Tidak semua benjolan merupakan kanker, tetapi benjolan baru tetap perlu diperiksa oleh tenaga kesehatan."
+explanation:"Tidak semua benjolan merupakan kanker, tetapi benjolan baru tetap perlu diperiksa oleh tenaga kesehatan."
 },
 {
 question:"Apa kepanjangan dari SADARI?",
-answers:["Pemeriksaan Payudara Sendiri","Pengobatan Payudara Mandiri","Perawatan Payudara Setiap Hari"],
+answers:[
+"Pemeriksaan Payudara Sendiri",
+"Pengobatan Payudara Mandiri",
+"Perawatan Payudara Setiap Hari"
+],
 correct:0,
 explanation:"SADARI adalah Pemeriksaan Payudara Sendiri untuk mengenali perubahan pada payudara."
 },
 {
 question:"Manakah perubahan payudara yang perlu diperhatikan?",
-answers:["Benjolan baru pada payudara","Perubahan bentuk atau kulit payudara","Semua jawaban benar"],
+answers:[
+"Benjolan baru pada payudara",
+"Perubahan bentuk atau kulit payudara",
+"Semua jawaban benar"
+],
 correct:2,
 explanation:"Benjolan baru, perubahan bentuk, kulit, atau puting perlu diperhatikan dan diperiksakan."
 },
 {
 question:"Apakah SADARI dapat menggantikan pemeriksaan medis?",
-answers:["Ya, sepenuhnya menggantikan","Tidak, SADARI bukan pengganti pemeriksaan medis","Ya, jika dilakukan setiap hari"],
+answers:[
+"Ya, sepenuhnya menggantikan",
+"Tidak, SADARI bukan pengganti pemeriksaan medis",
+"Ya, jika dilakukan setiap hari"
+],
 correct:1,
-explanation:"SADARI membantu mengenali perubahan, tetapi tidak menggantikan pemeriksaan oleh tenaga kesehatan atau skrining yang dianjurkan."
+explanation:"SADARI membantu mengenali perubahan, tetapi tidak menggantikan pemeriksaan tenaga kesehatan atau skrining yang dianjurkan."
 },
 {
-question:"Apa yang sebaiknya dilakukan jika menemukan perubahan yang mencurigakan pada payudara?",
-answers:["Mengabaikannya","Menunggu sampai terasa sakit","Memeriksakan diri ke tenaga kesehatan"],
+question:"Apa yang sebaiknya dilakukan jika menemukan perubahan mencurigakan pada payudara?",
+answers:[
+"Mengabaikannya",
+"Menunggu sampai terasa sakit",
+"Memeriksakan diri ke tenaga kesehatan"
+],
 correct:2,
 explanation:"Segera konsultasikan perubahan yang mencurigakan kepada tenaga kesehatan agar dapat dievaluasi."
 }
 ];
 
-let currentQuestion=0;
-let score=0;
-let answered=false;
+let currentQuestion = 0;
+let score = 0;
+let answered = false;
 
-function showQuestion(){
-answered=false;
-const q=quizQuestions[currentQuestion];
-document.getElementById("question").textContent=(currentQuestion+1)+". "+q.question;
-document.getElementById("feedback").textContent="";
-document.getElementById("next-question").disabled=true;
+function showQuestion() {
+answered = false;
+const q = quizQuestions[currentQuestion];
 
-const answers=document.getElementById("answers");
-answers.innerHTML="";
+document.getElementById("question").textContent =
+(currentQuestion + 1) + ". " + q.question;
 
-q.answers.forEach((answer,index)=>{
-const button=document.createElement("button");
-button.type="button";
-button.textContent=answer;
-button.addEventListener("click",()=>selectAnswer(index));
+document.getElementById("feedback").textContent = "";
+document.getElementById("next-question").disabled = true;
+
+const answers = document.getElementById("answers");
+answers.innerHTML = "";
+
+q.answers.forEach((answer, index) => {
+const button = document.createElement("button");
+button.type = "button";
+button.textContent = answer;
+button.addEventListener("click", () => selectAnswer(index));
 answers.appendChild(button);
 });
 }
 
-function selectAnswer(selected){
-if(answered)return;
-answered=true;
-const q=quizQuestions[currentQuestion];
-const buttons=document.querySelectorAll("#answers button");
+function selectAnswer(selected) {
+if (answered) return;
 
-buttons.forEach((button,index)=>{
-button.disabled=true;
-if(index===q.correct){
+answered = true;
+const q = quizQuestions[currentQuestion];
+const buttons = document.querySelectorAll("#answers button");
+
+buttons.forEach((button, index) => {
+button.disabled = true;
+
+if (index === q.correct) {
 button.classList.add("correct");
-}else if(index===selected){
+} else if (index === selected) {
 button.classList.add("wrong");
 }
 });
 
-document.getElementById("feedback").textContent=
-(selected===q.correct?"Benar! 💗 ":"Belum tepat. ")+q.explanation;
-
-if(selected===q.correct)score++;
-document.getElementById("next-question").disabled=false;
+if (selected === q.correct) {
+score++;
+document.getElementById("feedback").textContent =
+"Benar! 💗 " + q.explanation;
+} else {
+document.getElementById("feedback").textContent =
+"Belum tepat. " + q.explanation;
 }
 
-document.getElementById("next-question").addEventListener("click",()=>{
+document.getElementById("next-question").disabled = false;
+}
+
+document.getElementById("next-question").addEventListener("click", () => {
 currentQuestion++;
-if(currentQuestion<quizQuestions.length){
+
+if (currentQuestion < quizQuestions.length) {
 showQuestion();
-}else{
-document.getElementById("quiz-content").hidden=true;
-document.getElementById("quiz-result").hidden=false;
-document.getElementById("score").textContent=
-"Skor kamu: "+score+" dari "+quizQuestions.length+
-". "+(score===quizQuestions.length
-?"Hebat! Semua jawaban benar! 🎉"
-:"Terus belajar dan kenali kesehatan payudara, ya! 💗");
+} else {
+document.getElementById("quiz-content").hidden = true;
+document.getElementById("quiz-result").hidden = false;
+document.getElementById("score").textContent =
+"Skor kamu: " + score + " dari " + quizQuestions.length +
+". " + (score === quizQuestions.length
+? "Hebat! Semua jawaban benar! 🎉"
+: "Terus belajar dan kenali kesehatan payudara, ya! 💗");
 }
 });
 
-document.getElementById("restart-quiz").addEventListener("click",()=>{
-currentQuestion=0;
-score=0;
-document.getElementById("quiz-content").hidden=false;
-document.getElementById("quiz-result").hidden=true;
+document.getElementById("restart-quiz").addEventListener("click", () => {
+currentQuestion = 0;
+score = 0;
+document.getElementById("quiz-content").hidden = false;
+document.getElementById("quiz-result").hidden = true;
 showQuestion();
 });
 
 showQuestion();
 </script>
 
-<!-- Cloudflare Web Analytics -->
+<!-- CLOUDFLARE WEB ANALYTICS -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f449e788fede4672bfa5702c7d03645e"}'></script>
-<!-- End Cloudflare Web Analytics -->
 
 <!-- PENCATATAN PENGUNJUNG -->
 <script>
-fetch("https://pink-awareness-visitor-log-api.mutiarashafa.workers.dev/",{
-method:"POST",
-headers:{"Content-Type":"application/json"},
-body:JSON.stringify({
-page:window.location.pathname,
-hostname:window.location.hostname
+fetch("https://pink-awareness-visitor-log-api.mutiarashafa.workers.dev/", {
+method: "POST",
+headers: {
+"Content-Type": "application/json"
+},
+body: JSON.stringify({
+page: window.location.pathname,
+hostname: window.location.hostname
 })
 })
-.then(response=>response.json())
-.then(data=>console.log("Visitor logged:",data))
-.catch(error=>console.error("Visitor log error:",error));
+.then(response => response.json())
+.then(data => console.log("Visitor logged:", data))
+.catch(error => console.error("Visitor log error:", error));
 </script>
 
 </body>
